@@ -1,7 +1,6 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
- 
 
 @layer base {
   :root {
@@ -71,7 +70,6 @@
   }
 }
 
- 
 @layer base {
   * {
     @apply border-border;
@@ -79,4 +77,26 @@
   body {
     @apply bg-background text-foreground;
   }
+}
+
+.ql-toolbar.ql-snow,
+.ql-container {
+  border-color: inherit !important;
+}
+.dark .ql-toolbar.ql-snow * {
+  color: #fff !important;
+  stroke: #fff !important;
+}
+
+.dark .ql-snow .ql-picker-options {
+  background-color: transparent !important;
+}
+
+.ql-container .ql-editor {
+  min-height: 350px;
+}
+
+.quill {
+  border-radius: 5px;
+  overflow: hidden;
 }
