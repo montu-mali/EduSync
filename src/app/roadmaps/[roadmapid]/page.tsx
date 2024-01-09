@@ -12,20 +12,20 @@ import {
 
 function page() {
   return (
-    <div>
-      <Table>
-        <TableCaption className="py-5 px-5">A list of your recent invoices.</TableCaption>
-        <TableHeader>
+    <div className="px-5 py-5">
+      <Table  className="py-5">
+        {/* <TableCaption className="py-5 px-5">A list of your recent invoices.</TableCaption> */}
+        <TableHeader className="from-neutral-700">
           <TableRow>
-            <TableHead className="">Career</TableHead>
+            <TableHead >Career </TableHead>
             <TableHead>Start</TableHead>
-            <TableHead>Time Taken</TableHead>
-            <TableHead className="text-right">Stars</TableHead>
-            <TableHead className="text-right ">Name</TableHead>
+            <TableHead>Time Taken⌛</TableHead>
+            <TableHead className="text-right">Stars⭐</TableHead>
+            <TableHead className="text-right ">Name🧑‍💻</TableHead>
           </TableRow>
         </TableHeader>
         <TableBody>
-          <TableRow>
+          <TableRow className="cursor-pointer ">
             <TableCell className="font-medium">Web Devlopment</TableCell>
             <TableCell>kotlin</TableCell>
             <TableCell>243 Day</TableCell>
