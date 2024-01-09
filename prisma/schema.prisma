@@ -10,10 +10,25 @@ datasource db {
   url      = env("DATABASE_URL")
 }
 
-model User {
+model Roadmap {
+  id        String         @id @default(auto()) @map("_id") @db.ObjectId
+  name      String
+  blocks    RoadmapBlock[]
+  userId    String
+  slug      String
+  createdAt DateTime       @default(now())
+  updatedAt DateTime       @updatedAt
+  tags      String[]
+
+  @@index([slug])
+}
+
+model RoadmapBlock {
   id        String   @id @default(auto()) @map("_id") @db.ObjectId
+  name      String
+  content   String?
+  Roadmap   Roadmap? @relation(fields: [roadmapId], references: [id])
+  roadmapId String?  @db.ObjectId
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
-  email     String   @unique
-  name      String?
 }
