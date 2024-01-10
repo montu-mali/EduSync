@@ -4,11 +4,12 @@ import { useState, useEffect, Dispatch, SetStateAction, useMemo } from "react";
 import "react-quill/dist/quill.snow.css";
 
 interface EditorProps {
-  value: string;
-  setValue: Dispatch<SetStateAction<string>>;
+  index: number;
+  content: string;
+  handleValueChange: (index: number, value?: string, name?: string) => void;
 }
 
-export function Editor({ setValue, value }: EditorProps) {
+export function Editor({ handleValueChange, content, index }: EditorProps) {
   const [isMounted, setIsMounted] = useState(false);
 
   const ReactQuill = useMemo(
@@ -25,8 +26,8 @@ export function Editor({ setValue, value }: EditorProps) {
   return (
     <ReactQuill
       theme="snow"
-      value={value}
-      onChange={setValue}
+      value={content}
+      onChange={(e) => handleValueChange(index, e)}
       preserveWhitespace
       placeholder="Type your content here."
     />

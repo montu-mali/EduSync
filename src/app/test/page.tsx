@@ -11,21 +11,27 @@ import { useAuth } from "@clerk/nextjs";
 import { useToast } from "@/components/shadcn/use-toast";
 import AddRoadmapBlock from "@/components/custom/add-roadmap-block";
 
+interface FormInput {
+  name: string;
+  blocks: { name: string; content: string }[];
+}
+
 export default function Page() {
-  const [count, setCount] = useState(1);
-  const [form, setForm] = useState({ name: "" });
+  const [form, setForm] = useState<FormInput>({
+    name: "",
+    blocks: [{ content: "", name: "" }],
+  });
   const { userId } = useAuth();
   const { toast } = useToast();
-  const [roadmapId, setRoadmapId] = useState<string | undefined>();
 
   const handleSave = () => {
     axios
       .post("/api/roadmap/create", {
         name: form.name,
         userId: userId,
+        blocks: form.blocks,
       })
       .then((res) => {
-        setRoadmapId(res.data.data.id);
         toast({ title: "Roadmap created successfully" });
       })
       .catch((err) => {
@@ -33,15 +39,32 @@ export default function Page() {
       });
   };
 
-  useEffect(() => {
-    if (!count || count === 1) return;
-    localStorage.setItem("editor_count", count.toString());
-  }, [count]);
+  // useEffect(() => {
+  //   if (!count || count === 1) return;
+  //   localStorage.setItem("editor_count", count.toString());
+  // }, [count]);
 
-  useEffect(() => {
-    const count = localStorage.getItem("editor_count");
-    if (count) setCount(Number(count));
-  }, []);
+  // useEffect(() => {
+  //   const count = localStorage.getItem("editor_count");
+  //   if (count) setCount(Number(count));
+  // }, []);
+
+  const handleContentChange = (
+    index: number,
+    value?: string,
+    name?: string
+  ) => {
+    const blocks = [...form.blocks];
+    if (value) {
+      blocks[index] = { ...blocks[index], content: value };
+    }
+    if (name) {
+      blocks[index] = { ...blocks[index], name: name };
+    }
+    setForm((prev) => ({ ...prev, blocks }));
+  };
+
+  console.log(form);
 
   return (
     <section className="p-4 max-w-[1000px] mx-auto">
@@ -52,14 +75,24 @@ export default function Page() {
           setForm((prev) => ({ ...prev, name: e.target.value }));
         }}
       />
-      {Array.from({ length: count }).map((_, i) => (
-        <AddRoadmapBlock key={i} index={i} roadmapId={roadmapId} />
+      {form.blocks.map((_data, i) => (
+        <AddRoadmapBlock
+          key={i}
+          index={i}
+          data={_data}
+          handleValueChange={handleContentChange}
+        />
       ))}
 
       <Button
         variant={"outline"}
         className="mt-4"
-        onClick={() => setCount((prevCount) => prevCount + 1)}
+        onClick={() =>
+          setForm((prev) => ({
+            ...prev,
+            blocks: [...prev.blocks, { name: "", content: "" }],
+          }))
+        }
       >
         <PlusCircle size={20} className="mr-2" />
         Add
