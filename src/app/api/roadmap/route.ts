@@ -1,12 +1,25 @@
 import { NextResponse } from "next/server";
 import { db } from "../../../../db/connect";
 
-export async function GET() {
+export async function GET(req: Request) {
+
   try {
-    // await db.roadmap.deleteMany();
-    const data = await db.roadmap.findMany({ include: { blocks: true } });
+    const url = new URL(req.url)
+
+    const slug = url.searchParams.get("slug")
+
+    let data
+
+    if (slug) {
+      data = await db.roadmap.findFirst({ where: { slug: slug }, include: { blocks: true } });
+    } else {
+      // await db.roadmap.deleteMany();
+      data = await db.roadmap.findMany({ include: { blocks: true } });
+    }
     return NextResponse.json({ success: true, data });
   } catch (error) {
     return NextResponse.json({ success: false, data: null });
   }
 }
+
+

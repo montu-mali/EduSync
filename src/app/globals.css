@@ -83,16 +83,16 @@
 .ql-container {
   border-color: inherit !important;
 }
-.dark .ql-toolbar.ql-snow * {
+.dark .ql-toolbar* {
   color: #fff !important;
   stroke: #fff !important;
 }
 
-.dark .ql-snow .ql-picker-options {
+.dark .ql-picker-options {
   background-color: transparent !important;
 }
 
-.ql-container .ql-editor {
+.ql-container .roadmap-content {
   min-height: 350px;
 }
 
@@ -100,3 +100,40 @@
   border-radius: 5px;
   overflow: hidden;
 }
+.roadmap-content {
+  display: block;
+  text-align: left;
+  padding-left: 30px;
+}
+.roadmap-content h1 {
+  font-size: 32px;
+}
+.roadmap-content h2 {
+  font-size: 24px;
+}
+.roadmap-content h3 {
+  font-size: 20.8px;
+}
+.roadmap-content h4 {
+  font-size: 16px;
+}
+.roadmap-content h5 {
+  font-size: 12.8px;
+}
+.roadmap-content h6 {
+  font-size: 11.2px;
+}
+.roadmap-content p {
+  font-size: 16px;
+}
+.roadmap-content ul, .roadmap-content ol {
+  padding-left: 15px;
+}
+.roadmap-content ul li, .roadmap-content ol li {
+  font-size: 20px;
+}
+.roadmap-content a {
+  color: #054895;
+  text-decoration: none;
+}
+

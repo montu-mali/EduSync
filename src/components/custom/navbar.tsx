@@ -12,6 +12,7 @@ import {
   useAuth,
 } from "@clerk/nextjs";
 import UserProfile from "@/components/custom/user-profile";
+import Link from "next/link";
 
 function Navbar() {
   const { isSignedIn } = useAuth();
@@ -21,10 +22,18 @@ function Navbar() {
       <div className="logo text-2xl">logo</div>
 
       <ul className="md:flex block gap-3 font-bold md:">
-        <li className="cursor-pointer">Home</li>
-        <li className="cursor-pointer">Roadmap</li>
-        <li className="cursor-pointer">Create</li>
-        <li className="cursor-pointer">About</li>
+        <li className="cursor-pointer">
+          <Link href="/">Home</Link>
+        </li>
+        <li className="cursor-pointer">
+          <Link href="/roadmaps">Roadmap</Link>
+        </li>
+        <li className="cursor-pointer">
+          <Link href="/test">Create</Link>
+        </li>
+        <li className="cursor-pointer">
+          <Link href="/about">About</Link>
+        </li>
       </ul>
       <div className="flex items-center gap-3">
         {isSignedIn ? (
