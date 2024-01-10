@@ -3,7 +3,8 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "dev": "next dev --turbo",
+    "dev": "next dev",
+    "dev:t": "next dev --turbo",
     "build": "next build",
     "start": "next start",
     "lint": "next lint",
@@ -11,6 +12,7 @@
   },
   "dependencies": {
     "@clerk/nextjs": "^4.29.2",
+    "@clerk/themes": "^1.7.9",
     "@hookform/resolvers": "^3.3.4",
     "@poiler/utils": "^1.0.10",
     "@prisma/client": "^5.7.1",
@@ -47,6 +49,7 @@
     "cmdk": "^0.2.0",
     "date-fns": "^3.1.0",
     "embla-carousel-react": "^8.0.0-rc19",
+    "html-react-parser": "^5.0.11",
     "imagekit": "^4.1.4",
     "lucide-react": "^0.307.0",
     "next": "14.0.4",

@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { imagekit } from "../../../../libs/imagekit";
+import { imagekit } from "../../../../../libs/imagekit";
 
 export async function POST(req: Request) {
   const ImageBuffur = await req.arrayBuffer();
