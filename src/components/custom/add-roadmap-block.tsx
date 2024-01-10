@@ -4,14 +4,19 @@ import { useState, useEffect } from "react";
 import { useToast } from "../shadcn/use-toast";
 import { Input } from "../shadcn/input";
 import { Editor } from "./editor";
+import { Trash2 } from "lucide-react";
 
 export default function AddRoadmapBlock(props: {
   index: number;
   roadmapId?: string;
+  removeBlock: (index: number) => void;
+
 }) {
   const [value, setValue] = useState("");
   const [name, setName] = useState("");
   const { toast } = useToast();
+
+  
 
   const handleSave = () => {
     if (!value || !name) {
@@ -39,23 +44,36 @@ export default function AddRoadmapBlock(props: {
 
   const saveToLoaclStorage = useDebounce(() => {
     if (!value) return;
-    localStorage.setItem(`editor_content-${props.index}`, value);
+    localStorage.setItem(
+      `editor_content-${props.index}`,
+      JSON.stringify({ name, value })
+    );
   }, 1000);
 
-  useEffect(saveToLoaclStorage, [value]);
+  useEffect(saveToLoaclStorage, [value, name]);
 
-  useEffect(() => {
-    const content = localStorage.getItem(`editor_content-${props.index}`);
-    if (content) setValue(content);
-  }, []);
+  // useEffect(() => {
+  //   const content = localStorage.getItem(`editor_content-${props.index}`);
+  //   if (content) setValue(JSON.parse(content).value);
+  //   if (content) setName(JSON.parse(content).name);
+  // }, []);
 
   return (
     <div className="border p-4 ">
-      <Input
-        placeholder="Type your title here."
-        className="mb-2"
-        onChange={(e) => setName(e.target.value)}
-      />
+      <div className="flex align-middle place-items-center">
+        <Input
+          placeholder="Type your title here."
+          className="mb-2"
+          onChange={(e) => setName(e.target.value)}
+          value={name}
+        />
+        <Trash2
+          onClick={() => {
+            props.removeBlock(props.index);
+          }}
+          className="m-auto mb-4 ml-2 text-red-800 black cursor-pointer"
+        />
+      </div>
       <Editor setValue={setValue} value={value} />
     </div>
   );
