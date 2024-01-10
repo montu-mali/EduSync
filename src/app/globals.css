@@ -83,13 +83,13 @@
 .ql-container {
   border-color: inherit !important;
 }
-.dark .ql-toolbar* {
+.dark .ql-toolbar * {
   color: #fff !important;
   stroke: #fff !important;
 }
 
 .dark .ql-picker-options {
-  background-color: transparent !important;
+  background-color: hsl(var(--background)) !important;
 }
 
 .ql-container .roadmap-content {
@@ -98,7 +98,7 @@
 
 .quill {
   border-radius: 5px;
-  overflow: hidden;
+  /* overflow: hidden; */
 }
 .roadmap-content {
   display: block;
@@ -126,14 +126,15 @@
 .roadmap-content p {
   font-size: 16px;
 }
-.roadmap-content ul, .roadmap-content ol {
+.roadmap-content ul,
+.roadmap-content ol {
   padding-left: 15px;
 }
-.roadmap-content ul li, .roadmap-content ol li {
+.roadmap-content ul li,
+.roadmap-content ol li {
   font-size: 20px;
 }
 .roadmap-content a {
   color: #054895;
   text-decoration: none;
 }
-
