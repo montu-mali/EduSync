@@ -15,6 +15,9 @@ model Roadmap {
   name      String
   blocks    RoadmapBlock[]
   userId    String
+  userName  String
+  category  String
+  isVerified Boolean @default(false)
   slug      String
   createdAt DateTime       @default(now())
   updatedAt DateTime       @updatedAt
@@ -27,6 +30,7 @@ model RoadmapBlock {
   id        String   @id @default(auto()) @map("_id") @db.ObjectId
   name      String
   content   String?
+  aproxDays Int?
   Roadmap   Roadmap? @relation(fields: [roadmapId], references: [id])
   roadmapId String?  @db.ObjectId
   createdAt DateTime @default(now())
