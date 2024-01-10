@@ -12,9 +12,11 @@ export async function POST(req: Request) {
   try {
     const data: Prisma.RoadmapCreateInput = await req.json();
     const blocks = data.blocks as Prisma.RoadmapBlockCreateInput[];
-    const slug =
-      data.name.toLocaleLowerCase().replace("_", "-").slice(0, 30) +
-      generateId();
+    const slug = data.name
+      .toLocaleLowerCase()
+      .replaceAll("_", "-")
+      .replaceAll(" ", "-")
+      .slice(0, 30);
     let createdRoadmap;
 
     if (blocks && blocks.length > 0) {
