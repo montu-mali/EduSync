@@ -1,6 +1,5 @@
 import { NextResponse } from "next/server";
 import { db } from "../../../../../db/connect";
-import { Prisma } from "@prisma/client";
 import { clerk } from "../../../../../libs/clerkClient";
 
 export async function GET(req: Request) {

@@ -13,6 +13,7 @@ import { RoadmapData } from "@/interfaces/api-responses";
 import axios from "axios";
 import { toast } from "@/components/shadcn/use-toast";
 import ApproveRow from "@/components/custom/approve-row";
+import Analysis from "@/components/custom/Analysis";
 
 const Admin = () => {
   const [roadmap, setRoadmap] = useState<RoadmapData[]>();
@@ -33,14 +34,14 @@ const Admin = () => {
       .finally(() => {});
   };
 
-  console.log(roadmap);
-
   useEffect(fetchRoadmaps, []);
   if (!roadmap) return null;
   return (
-    <div className='flex mt-10  className="grid grid-cols-2 px-4 gap-4"'>
-      <div className="w-full h-40"></div>
-      <div className="border rounded-md  w-full ">
+    <div className=" mt-10 flex  grid-cols-2 px-4 gap-2">
+      <div className="border rounded-md p-3 h-fit w-full h-40">
+        <Analysis />
+      </div>
+      <div className="border rounded-md h-fit  w-full ">
         <Table>
           {/* <TableCaption>A list of your recent invoices.</TableCaption> */}
           <TableHeader>

@@ -1,5 +1,4 @@
 "use client";
-
 import { useToast } from "@/components/shadcn/use-toast";
 import axios from "axios";
 import { CircleDot } from "lucide-react";
@@ -55,8 +54,8 @@ const OneMap = () => {
                 />
                 <div className="  flex flex-col  justify-start py-4 px-1 gap-10 ">
                   <div className=" border rounded-2xl p-5">
-                    <h3 className="text-left text-2xl">{e.name}</h3>
-                    <div className="roadmap-content ">{parser(e.content)}</div>
+                    <h3 className="text-left text-xl">{e.name}</h3>
+                    <div className="roadmap-content">{parser(e.content)}</div>
                   </div>
                 </div>
               </div>

@@ -1,4 +1,5 @@
 import { categories } from "../constant/catogories";
+import MyRoadmap from "../app/my-roadmap/page";
 export interface RoadmapData {
   id: string;
   name: string;
@@ -45,4 +46,17 @@ export interface Block {
   roadmapId: string;
   createdAt: string;
   updatedAt: string;
+}
+// export interface RoadmapAnalysis {
+//   success: boolean;
+//   data: Data;
+// }
+
+export interface Data {
+  userCount: number;
+  totalRoadmaps: number;
+  totalApprovedRoadmaps: number;
+  totalRejectedRoadmaps: number;
+  totalPendingRoadmaps: number;
+  totalRoadmapBlocks: number;
 }

@@ -23,8 +23,6 @@ function MyRoadmap() {
   let slug = qs.slug;
 
   const fetchRoadmaps = () => {
-    // setLoading(true);
-    console.log(roadmap);
     axios
       .get(`/api/my/roadmap`)
       .then((res) => {
@@ -40,8 +38,6 @@ function MyRoadmap() {
         // setLoading(false);
       });
   };
-
-  console.log(roadmap);
 
   useEffect(fetchRoadmaps, []);
   if (!roadmap) return null;
