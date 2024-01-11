@@ -1,22 +1,27 @@
 import { NextResponse } from "next/server";
 import { db } from "../../../../../db/connect";
+import { Prisma } from "@prisma/client";
 
-export async function GET(req: Request) {
+
+export async function PUT(req: Request) {
 
     try {
-        // const url = new URL(req.url)
+        const data = await req.json()
 
-        // const slug = url.searchParams.get("slug")
-
-        let data
-
-        if (slug) {
-            data = await db.roadmap.findFirst({ where: { slug: slug }, include: { blocks: true } });
-        } else {
-            data = await db.roadmap.findMany({ include: { blocks: true } });
+        if (!data || !data.id) {
+            return NextResponse.json({ success: false, data: null });
         }
-        return NextResponse.json({ success: true, data });
+
+        const updatedData = await db.roadmap.update({
+            where: { id: data.id },
+            data: {
+                category: data.category||null,
+                status: "APPROVED"
+            },
+        });
+        return NextResponse.json({ success: true, data: updatedData });
     } catch (error) {
+        console.error(error);
         return NextResponse.json({ success: false, data: null });
     }
 }

@@ -13,14 +13,15 @@ export async function GET(req: Request) {
 
     if (slug) {
       data = await db.roadmap.findFirst({
-        where: { slug: slug },
+        where: { slug: slug, status: "APPROVED" },
         include: { blocks: true },
       });
     } else {
-      data = await db.roadmap.findMany({ include: { blocks: true } });
+      data = await db.roadmap.findMany({ where: { status: "APPROVED" }, include: { blocks: true } });
     }
     return NextResponse.json({ success: true, data });
   } catch (error) {
+
     return NextResponse.json({ success: false, data: null });
   }
 }

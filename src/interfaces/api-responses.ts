@@ -1,8 +1,12 @@
+import { categories } from '../constant/catogories';
 export interface RoadmapData {
     id: string
     name: string
     userId: string
     slug: string
+    userName:string
+    category?:string
+    isApproved:boolean
     createdAt: string
     updatedAt: string
     tags: any[]

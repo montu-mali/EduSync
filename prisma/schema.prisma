@@ -16,8 +16,8 @@ model Roadmap {
   blocks    RoadmapBlock[]
   userId    String
   userName  String
-  category  String
-  isVerified Boolean @default(false)
+  category  String?
+  status    Status         @default(PENDING)
   slug      String
   createdAt DateTime       @default(now())
   updatedAt DateTime       @updatedAt
@@ -35,4 +35,10 @@ model RoadmapBlock {
   roadmapId String?  @db.ObjectId
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
+}
+
+enum Status {
+  PENDING
+  APPROVED
+  REJECTED
 }

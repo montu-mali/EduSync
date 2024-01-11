@@ -1,0 +1,104 @@
+"use client";
+
+import { Input } from "@/components/shadcn/input";
+import React, { useState } from "react";
+import { Button } from "@/components/shadcn/button";
+import { PlusCircle } from "lucide-react";
+import axios from "axios";
+import { useAuth, useUser } from "@clerk/nextjs";
+import { useToast } from "@/components/shadcn/use-toast";
+import AddRoadmapBlock from "@/components/custom/add-roadmap-block";
+
+interface FormInput {
+  name: string;
+  blocks: { name: string; content: string }[];
+}
+
+export default function Page() {
+  const [form, setForm] = useState<FormInput>({
+    name: "",
+    blocks: [{ content: "", name: "" }],
+  });
+  const { userId, has } = useAuth();
+  const { toast } = useToast();
+  const { user } = useUser();
+
+  const handleSave = () => {
+    axios
+      .post("/api/roadmap/create", {
+        name: form.name,
+        userId: userId,
+        userName: user?.username,
+        blocks: form.blocks,
+      })
+      .then((res) => {
+        toast({ title: "Roadmap created successfully" });
+      })
+      .catch((err) => {
+        console.log(err);
+      });
+  };
+
+  // useEffect(() => {
+  //   if (!count || count === 1) return;
+  //   localStorage.setItem("editor_count", count.toString());
+  // }, [count]);
+
+  // useEffect(() => {
+  //   const count = localStorage.getItem("editor_count");
+  //   if (count) setCount(Number(count));
+  // }, []);
+
+  const handleContentChange = (
+    index: number,
+    value?: string,
+    name?: string
+  ) => {
+    const blocks = [...form.blocks];
+    if (value) {
+      blocks[index] = { ...blocks[index], content: value };
+    }
+    if (name) {
+      blocks[index] = { ...blocks[index], name: name };
+    }
+    setForm((prev) => ({ ...prev, blocks }));
+  };
+
+  return (
+    <section className="p-4 max-w-[1000px] mx-auto">
+      <Input
+        placeholder="Enter roadmap name here"
+        className="mb-6 h-12"
+        onChange={(e) => {
+          setForm((prev) => ({ ...prev, name: e.target.value }));
+        }}
+      />
+      {form.blocks.map((_data, i) => (
+        <AddRoadmapBlock
+          key={i}
+          index={i}
+          data={_data}
+          handleValueChange={handleContentChange}
+        />
+      ))}
+
+      <Button
+        variant={"outline"}
+        className="mt-4"
+        onClick={() =>
+          setForm((prev) => ({
+            ...prev,
+            blocks: [...prev.blocks, { name: "", content: "" }],
+          }))
+        }
+      >
+        <PlusCircle size={20} className="mr-2" />
+        Add
+      </Button>
+
+      <Button onClick={handleSave} className="block mt-10 mx-auto">
+        Create Roadmap
+      </Button>
+    </section>
+  );
+}

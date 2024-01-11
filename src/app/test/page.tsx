@@ -7,7 +7,7 @@ import { useDebounce } from "@poiler/utils";
 import { Button } from "@/components/shadcn/button";
 import { PlusCircle } from "lucide-react";
 import axios from "axios";
-import { useAuth } from "@clerk/nextjs";
+import { useAuth, useUser } from "@clerk/nextjs";
 import { useToast } from "@/components/shadcn/use-toast";
 import AddRoadmapBlock from "@/components/custom/add-roadmap-block";
 
@@ -21,14 +21,18 @@ export default function Page() {
     name: "",
     blocks: [{ content: "", name: "" }],
   });
-  const { userId } = useAuth();
+  const { userId, has } = useAuth();
   const { toast } = useToast();
+  const {user}=useUser()
+
+  
 
   const handleSave = () => {
     axios
       .post("/api/roadmap/create", {
         name: form.name,
         userId: userId,
+        userName:user?.username,
         blocks: form.blocks,
       })
       .then((res) => {
@@ -63,8 +67,6 @@ export default function Page() {
     }
     setForm((prev) => ({ ...prev, blocks }));
   };
-
-  console.log(form);
 
   return (
     <section className="p-4 max-w-[1000px] mx-auto">

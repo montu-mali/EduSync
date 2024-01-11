@@ -21,7 +21,7 @@ function Navbar() {
     <nav className="flex justify-between items-center px-4 py-4">
       <div className="logo text-2xl">logo</div>
 
-      <ul className="md:flex block gap-3 font-bold md:">
+      <ul className="md:flex block gap-3  md:">
         <li className="cursor-pointer">
           <Link href="/">Home</Link>
         </li>

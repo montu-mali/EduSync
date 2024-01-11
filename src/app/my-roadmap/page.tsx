@@ -61,16 +61,18 @@ function MyRoadmap() {
         </TableHeader>
         <TableBody>
           {roadmap.map((e) => {
+            // let start = e.blocks[0].name 
             return (
+              
               <TableRow key={e.id}                                
                 onClick={() => router.push(`/my-roadmap/${e.slug}`)}
                 className="cursor-pointer "
               >
                 <TableCell className="font-medium">{e.name}</TableCell>
-                <TableCell>{e.blocks[0].name}</TableCell>
+                <TableCell>{"start"}</TableCell>
                 <TableCell>243 Day</TableCell>
                 <TableCell className="text-right">3</TableCell>
-                <TableCell className="text-right">EduSync</TableCell>
+                <TableCell className="text-right">{e.userName}</TableCell>
                 <TableCell className="text-right">Remove</TableCell>
               </TableRow>
             );

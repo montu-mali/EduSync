@@ -138,3 +138,47 @@
   color: #054895;
   text-decoration: none;
 }
+
+
+
+.roadmap-content-mini {
+  display: block;
+  text-align: left;
+  padding-left: 25px;
+}
+.roadmap-content-mini h1 {
+  font-size: 22px;
+}
+.roadmap-content-mini h2 {
+  font-size: 20px;
+}
+.roadmap-content-mini h3 {
+  font-size: 17px;
+}
+.roadmap-content-mini h4 {
+  font-size: 15px;
+}
+.roadmap-content-mini h5 {
+  font-size: 12.8px;
+}
+.roadmap-content-mini h6 {
+  font-size: 11.2px;
+}
+.roadmap-content-mini p {
+  font-size: 13px;
+}
+.roadmap-content-mini ul,
+.roadmap-content-mini ol {
+  padding-left: 14px;
+}
+.roadmap-content-mini ul li,
+.roadmap-content-mini ol li {
+  font-size: 13px;
+}
+.roadmap-content-mini a {
+  color: #054895;
+  text-decoration: none;
+}
+
+
+

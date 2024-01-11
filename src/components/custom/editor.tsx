@@ -26,6 +26,7 @@ export function Editor({ handleValueChange, content, index }: EditorProps) {
 
   return (
     <ReactQuill
+    // modules={[{}]}
       theme="snow"
       value={content}
       onChange={(e) => handleValueChange(index, e)}
