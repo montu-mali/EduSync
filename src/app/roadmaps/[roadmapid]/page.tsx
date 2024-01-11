@@ -13,12 +13,12 @@ import {
 function page() {
   return (
     <div className="px-5 py-5">
-       <h1>Roadmaps</h1>
-      <Table  className="py-5">
+      <h1>Roadmaps</h1>
+      <Table className="py-5">
         {/* <TableCaption className="py-5 px-5">A list of your recent invoices.</TableCaption> */}
         <TableHeader className="from-neutral-700">
           <TableRow>
-            <TableHead >Career </TableHead>
+            <TableHead>Career </TableHead>
             <TableHead>Start</TableHead>
             <TableHead>Time Taken⌛</TableHead>
             <TableHead className="text-right">Stars⭐</TableHead>

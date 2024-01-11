@@ -17,11 +17,13 @@ export async function GET(req: Request) {
         include: { blocks: true },
       });
     } else {
-      data = await db.roadmap.findMany({ where: { status: "APPROVED" }, include: { blocks: true } });
+      data = await db.roadmap.findMany({
+        where: { status: "APPROVED" },
+        include: { blocks: true },
+      });
     }
     return NextResponse.json({ success: true, data });
   } catch (error) {
-
     return NextResponse.json({ success: false, data: null });
   }
 }

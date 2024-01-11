@@ -43,7 +43,7 @@
     "@clerk/types" "3.60.0"
     tslib "2.4.1"
 
-"@clerk/clerk-sdk-node@4.13.5":
+"@clerk/clerk-sdk-node@4.13.5", "@clerk/clerk-sdk-node@^4.13.5":
   version "4.13.5"
   resolved "https://registry.yarnpkg.com/@clerk/clerk-sdk-node/-/clerk-sdk-node-4.13.5.tgz#c3f4be1fd64bf6923831164417f080211e695948"
   integrity sha512-Qwf8Q8MXbLM25/kQQqK5TC06DrFsSHFGed61tRr2sLIC/7DedC4+VC7XE+qLIQvFNvjJp8USl3EUZXLn1cAjiA==

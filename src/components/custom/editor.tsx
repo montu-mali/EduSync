@@ -14,8 +14,12 @@ export function Editor({ handleValueChange, content, index }: EditorProps) {
   const [isMounted, setIsMounted] = useState(false);
 
   const ReactQuill = useMemo(
-    () => dynamic(() => import("react-quill"), { ssr: false,loading:()=><Spinner/> }),
-    []
+    () =>
+      dynamic(() => import("react-quill"), {
+        ssr: false,
+        loading: () => <Spinner />,
+      }),
+    [],
   );
 
   useEffect(() => {
@@ -26,7 +30,7 @@ export function Editor({ handleValueChange, content, index }: EditorProps) {
 
   return (
     <ReactQuill
-    // modules={[{}]}
+      // modules={[{}]}
       theme="snow"
       value={content}
       onChange={(e) => handleValueChange(index, e)}

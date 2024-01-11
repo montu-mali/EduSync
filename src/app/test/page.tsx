@@ -23,16 +23,14 @@ export default function Page() {
   });
   const { userId, has } = useAuth();
   const { toast } = useToast();
-  const {user}=useUser()
-
-  
+  const { user } = useUser();
 
   const handleSave = () => {
     axios
       .post("/api/roadmap/create", {
         name: form.name,
         userId: userId,
-        userName:user?.username,
+        userName: user?.username,
         blocks: form.blocks,
       })
       .then((res) => {
@@ -56,7 +54,7 @@ export default function Page() {
   const handleContentChange = (
     index: number,
     value?: string,
-    name?: string
+    name?: string,
   ) => {
     const blocks = [...form.blocks];
     if (value) {

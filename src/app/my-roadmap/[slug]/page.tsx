@@ -17,7 +17,7 @@ const OneMap = () => {
 
   console.log(roadmap);
   const fetchRoadmaps = () => {
-    let slug = qs.slug||"javascriptnkuceeycp2bmximpdn27ib";
+    let slug = qs.slug || "javascriptnkuceeycp2bmximpdn27ib";
     setLoading(true);
     axios
       .get(`/api/roadmap?slug=${slug}`)
@@ -56,9 +56,7 @@ const OneMap = () => {
                 <div className="  flex flex-col  justify-start py-4 px-1 gap-10 ">
                   <div className=" border rounded-2xl p-5">
                     <h3 className="text-left text-2xl">{e.name}</h3>
-                    <div className="roadmap-content ">
-                      {parser(e.content)}
-                    </div>
+                    <div className="roadmap-content ">{parser(e.content)}</div>
                   </div>
                 </div>
               </div>

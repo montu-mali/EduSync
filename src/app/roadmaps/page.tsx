@@ -30,7 +30,7 @@ function Page() {
   return (
     <div className="grid ">
       <h1 className=" text-3xl px-4 gap-4 py-5">Language</h1>
-      <div className="grid grid-cols-4 px-4 gap-4"> 
+      <div className="grid grid-cols-4 px-4 gap-4">
         {roadmaps.map((e, i) => (
           <Box key={i} name={e.name} slug={e.slug} />
         ))}

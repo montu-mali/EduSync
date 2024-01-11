@@ -7,7 +7,6 @@ import Navbar from "@/components/custom/navbar";
 import { ClerkProvider } from "@clerk/nextjs";
 import { Toaster } from "@/components/shadcn/toaster";
 
-
 const inter = Inter({ subsets: ["latin"] });
 
 // export const metadata: Metadata = {

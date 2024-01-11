@@ -8,7 +8,9 @@ export default function UserProfile() {
   return (
     <>
       <SignedIn>
-        <Button variant={"outline"}><Link href={"/my-roadmap"}>MyRoadmap</Link></Button>
+        <Button variant={"outline"}>
+          <Link href={"/my-roadmap"}>MyRoadmap</Link>
+        </Button>
         <UserButton />
       </SignedIn>
       <SignedOut>{/* <SignInButton > */}</SignedOut>

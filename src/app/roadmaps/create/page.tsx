@@ -52,7 +52,7 @@ export default function Page() {
   const handleContentChange = (
     index: number,
     value?: string,
-    name?: string
+    name?: string,
   ) => {
     const blocks = [...form.blocks];
     if (value) {

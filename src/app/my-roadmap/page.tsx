@@ -61,10 +61,10 @@ function MyRoadmap() {
         </TableHeader>
         <TableBody>
           {roadmap.map((e) => {
-            // let start = e.blocks[0].name 
+            // let start = e.blocks[0].name
             return (
-              
-              <TableRow key={e.id}                                
+              <TableRow
+                key={e.id}
                 onClick={() => router.push(`/my-roadmap/${e.slug}`)}
                 className="cursor-pointer "
               >

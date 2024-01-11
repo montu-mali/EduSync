@@ -36,7 +36,7 @@ function ApproveRow(props: RoadmapData) {
   const [roadmap, setRoadmap] = useState<RoadmapData[]>();
   const [category, setCategory] = useState<string | undefined>(undefined);
   const [customCategory, setCustomCategory] = useState<string | undefined>(
-    undefined
+    undefined,
   );
 
   const fetchRoadmaps = () => {
@@ -112,8 +112,13 @@ function ApproveRow(props: RoadmapData) {
         </div>
         <div className=" border p-5">
           <h2 className="text-1xl">All Blocks :)</h2>
-          {props.blocks.map((v,i) => (
-            <Accordion key={i} className="outline-none" type="single" collapsible>
+          {props.blocks.map((v, i) => (
+            <Accordion
+              key={i}
+              className="outline-none"
+              type="single"
+              collapsible
+            >
               <AccordionItem value="item-1">
                 <AccordionTrigger className="outline-none">
                   {v.name}

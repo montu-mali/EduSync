@@ -1,4 +1,4 @@
-"use client"
+"use client";
 import {
   AlertDialog,
   AlertDialogAction,
@@ -9,8 +9,8 @@ import {
   AlertDialogHeader,
   AlertDialogTitle,
   AlertDialogTrigger,
-} from "@/components/shadcn/alert-dialog"
-import { Button } from "@/components/shadcn/button"
+} from "@/components/shadcn/alert-dialog";
+import { Button } from "@/components/shadcn/button";
 
 export default function AlertDialogDemo() {
   return (
@@ -32,5 +32,5 @@ export default function AlertDialogDemo() {
         </AlertDialogFooter>
       </AlertDialogContent>
     </AlertDialog>
-  )
+  );
 }
