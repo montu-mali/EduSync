@@ -3,25 +3,25 @@ import React, { useEffect, useState } from "react";
 import {
   Table,
   TableBody,
-  TableCaption,
   TableCell,
   TableHead,
   TableHeader,
   TableRow,
 } from "@/components/shadcn/table";
-import { useParams, useRouter } from "next/navigation";
+import { useRouter } from "next/navigation";
 import axios from "axios";
 import { toast } from "@/components/shadcn/use-toast";
 import { RoadmapData } from "@/interfaces/api-responses";
+import Loader from "@/components/custom/loader";
 
 function MyRoadmap() {
   const router = useRouter();
-  const qs = useParams();
+  const [loading, setLoading] = useState(true);
   const [roadmap, setRoadmap] = useState<RoadmapData[]>();
-  let slug = qs.slug;
-
 
   const fetchRoadmaps = () => {
+    setLoading(true);
+
     axios
       .get(`/api/my/roadmap`)
       .then((res) => {
@@ -34,12 +34,21 @@ function MyRoadmap() {
         });
       })
       .finally(() => {
-        // setLoading(false);
+        setLoading(false);
       });
   };
 
   useEffect(fetchRoadmaps, []);
+
+  if (loading)
+    return (
+      <div className="flex justify-center items-center h-[650px] w-full">
+        <Loader />
+      </div>
+    );
+
   if (!roadmap) return null;
+
   return (
     <div className="px-5 py-5">
       <h1 className="text-2xl">My Roadmaps</h1>
@@ -49,7 +58,7 @@ function MyRoadmap() {
           <TableRow>
             <TableHead>Career </TableHead>
             <TableHead>Start</TableHead>
-            <TableHead className="text-center">Time Taken⌛</TableHead>
+            <TableHead>Time Taken⌛</TableHead>
             <TableHead className="text-right">Stars⭐</TableHead>
             <TableHead className="text-right ">Name🧑‍💻</TableHead>
           </TableRow>
@@ -64,11 +73,11 @@ function MyRoadmap() {
                 className="cursor-pointer "
               >
                 <TableCell className="font-medium">{e.name}</TableCell>
-                <TableCell>{e.blocks[0].name}</TableCell>
-                <TableCell className="text-center">243 Day</TableCell>
+                <TableCell>{"start"}</TableCell>
+                <TableCell>243 Day</TableCell>
                 <TableCell className="text-right">3</TableCell>
                 <TableCell className="text-right">{e.userName}</TableCell>
-                {/* <TableCell className="text-right">Remove</TableCell> */}
+                <TableCell className="text-right">Remove</TableCell>
               </TableRow>
             );
           })}

@@ -1,5 +1,6 @@
-// import { Table } from "@/components/shadcn/table";
 "use client";
+
+// import { Table } from "@/components/shadcn/table";
 import React, { useEffect, useState } from "react";
 import {
   Table,
@@ -11,34 +12,57 @@ import {
   TableRow,
 } from "@/components/shadcn/table";
 import { useParams, useRouter } from "next/navigation";
+import { useToast } from "@/components/shadcn/use-toast";
 import { RoadmapData } from "@/interfaces/api-responses";
 import axios from "axios";
-import { Block } from "../../../interfaces/api-responses";
+import Loader from "@/components/custom/loader";
 
-function Page() {
-  const userouter = useRouter();
-  let slug = useParams();
-
+function CategoryPage() {
+  const qs = useParams();
   const [roadmaps, setRoadmaps] = useState<RoadmapData[]>([]);
+  const [loading, setLoading] = useState(true);
+  const { toast } = useToast();
+  const { push } = useRouter();
 
   const fetchRoadmaps = () => {
+    if (!qs?.category) return;
+    setLoading(true);
     axios
-      .get(`/api/roadmap?category=${slug.category}`)
+      .get(`/api/roadmap?category=${qs.category}`)
       .then((res) => {
         setRoadmaps(res.data.data);
       })
       .catch(() => {
         setRoadmaps([]);
-      });
+        toast({
+          description: "Something went wrong while fetching data!",
+          variant: "destructive",
+        });
+      })
+      .finally(() => setLoading(false));
   };
 
-  useEffect(fetchRoadmaps, []);
-  console.log(roadmaps);
+  useEffect(fetchRoadmaps, [qs?.category]);
+
+  if (loading)
+    return (
+      <div className="flex justify-center items-center h-[650px] w-full">
+        <Loader />
+      </div>
+    );
+
   return (
     <div className="px-5 py-5">
-      <h1>Roadmaps</h1>
-      <Table className="py-5">
-        {/* <TableCaption className="py-5 px-5">A list of your recent invoices.</TableCaption> */}
+      <h1 className="text-xl">
+        <span className="capitalize">
+          {decodeURIComponent((qs?.category as string) || "")}
+        </span>{" "}
+        Roadmaps
+      </h1>
+      <Table className="py-5 mt-6">
+        <TableCaption className="py-5 px-5">
+          A list of all the roadmaps in the {qs?.category} category
+        </TableCaption>
         <TableHeader className="from-neutral-700">
           <TableRow>
             <TableHead>Career </TableHead>
@@ -49,27 +73,23 @@ function Page() {
           </TableRow>
         </TableHeader>
         <TableBody>
-          {roadmaps.map((v) => {
-            return (
-              <TableRow
-                key={v.id}
-                className="cursor-pointer"
-                onClick={() =>
-                  userouter.push(`/roadmaps/${v.category}/${v.slug}`)
-                }
-              >
-                <TableCell className="font-medium">{v.name}</TableCell>
-                <TableCell>{v.blocks[0].name}</TableCell>
-                <TableCell>243 Day</TableCell>
-                <TableCell className="text-right">3</TableCell>
-                <TableCell className="text-right">{v.userName}</TableCell>
-              </TableRow>
-            );
-          })}
+          {roadmaps?.map((roadmap) => (
+            <TableRow
+              key={roadmap.slug}
+              className="cursor-pointer "
+              onClick={() => push(`/roadmaps/${qs?.category}/${roadmap.slug}`)}
+            >
+              <TableCell className="font-medium">{roadmap.name}</TableCell>
+              <TableCell>{roadmap.category}</TableCell>
+              <TableCell>243 Day</TableCell>
+              <TableCell className="text-right">3</TableCell>
+              <TableCell className="text-right">{roadmap.userName}</TableCell>
+            </TableRow>
+          ))}
         </TableBody>
       </Table>
     </div>
   );
 }
 
-export default Page;
+export default CategoryPage;

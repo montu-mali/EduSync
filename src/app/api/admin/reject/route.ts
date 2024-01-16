@@ -7,7 +7,7 @@ export async function PUT(req: Request) {
     const data = await req.json();
 
     if (!data || !data.id) {
-      return NextResponse.json({ success: false, data: null });
+      return NextResponse.json({ success: false, data: null }, { status: 400 });
     }
 
     const updatedData = await db.roadmap.update({
@@ -19,6 +19,6 @@ export async function PUT(req: Request) {
     return NextResponse.json({ success: true, data: updatedData });
   } catch (error) {
     console.error(error);
-    return NextResponse.json({ success: false, data: null });
+    return NextResponse.json({ success: false, data: null }, { status: 400 });
   }
 }

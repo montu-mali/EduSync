@@ -35,7 +35,7 @@ export default function Page() {
         toast({ title: "Roadmap created successfully" });
       })
       .catch((err) => {
-        console.log(err);
+        toast({ title: "Something went wrong!", variant: "destructive" });
       });
   };
 
@@ -52,7 +52,7 @@ export default function Page() {
   const handleContentChange = (
     index: number,
     value?: string,
-    name?: string,
+    name?: string
   ) => {
     const blocks = [...form.blocks];
     if (value) {

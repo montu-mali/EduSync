@@ -6,12 +6,10 @@ export async function GET(req: Request) {
     const url = new URL(req.url);
 
     const slug = url.searchParams.get("slug");
+
     const category = url.searchParams.get("category");
 
     let data;
-
-    // await db.roadmap.deleteMany();
-    // await db.roadmapBlock.deleteMany();
 
     if (slug) {
       data = await db.roadmap.findFirst({
@@ -20,7 +18,7 @@ export async function GET(req: Request) {
       });
     } else if (category) {
       data = await db.roadmap.findMany({
-        where: { category: category, status: "APPROVED" },
+        where: { category, status: "APPROVED" },
         include: { blocks: true },
       });
     } else {
@@ -29,8 +27,9 @@ export async function GET(req: Request) {
         include: { blocks: true },
       });
     }
+
     return NextResponse.json({ success: true, data });
   } catch (error) {
-    return NextResponse.json({ success: false, data: null });
+    return NextResponse.json({ success: false, data: null }, { status: 400 });
   }
 }
