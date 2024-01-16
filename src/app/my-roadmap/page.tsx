@@ -17,10 +17,9 @@ import { RoadmapData } from "@/interfaces/api-responses";
 function MyRoadmap() {
   const router = useRouter();
   const qs = useParams();
-  let userId = "user_2ahmghjz8LkiZrenGQKvYs5f4Qf";
-  let slugId = "javascriptnkuceeycp2bmximpdn27ib";
   const [roadmap, setRoadmap] = useState<RoadmapData[]>();
   let slug = qs.slug;
+
 
   const fetchRoadmaps = () => {
     axios
@@ -50,7 +49,7 @@ function MyRoadmap() {
           <TableRow>
             <TableHead>Career </TableHead>
             <TableHead>Start</TableHead>
-            <TableHead>Time Taken⌛</TableHead>
+            <TableHead className="text-center">Time Taken⌛</TableHead>
             <TableHead className="text-right">Stars⭐</TableHead>
             <TableHead className="text-right ">Name🧑‍💻</TableHead>
           </TableRow>
@@ -65,11 +64,11 @@ function MyRoadmap() {
                 className="cursor-pointer "
               >
                 <TableCell className="font-medium">{e.name}</TableCell>
-                <TableCell>{"start"}</TableCell>
-                <TableCell>243 Day</TableCell>
+                <TableCell>{e.blocks[0].name}</TableCell>
+                <TableCell className="text-center">243 Day</TableCell>
                 <TableCell className="text-right">3</TableCell>
                 <TableCell className="text-right">{e.userName}</TableCell>
-                <TableCell className="text-right">Remove</TableCell>
+                {/* <TableCell className="text-right">Remove</TableCell> */}
               </TableRow>
             );
           })}

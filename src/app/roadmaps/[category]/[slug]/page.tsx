@@ -38,7 +38,7 @@ const OneMap = () => {
   return (
     <>
       {loading ? (
-        "skhshdska"
+        "Loading"
       ) : (
         <div className="py-10 px-5 max-w-[800px]  m-auto text-center text-4xl">
           <div className="mb-16">

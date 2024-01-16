@@ -8,10 +8,12 @@ export default function UserProfile() {
   return (
     <>
       <SignedIn>
-        <Button variant={"outline"}>
-          <Link href={"/my-roadmap"}>MyRoadmap</Link>
-        </Button>
-        <UserButton />
+        <div className="flex justify-between items-center w-full">
+          <Button variant={"outline"}>
+            <Link href={"/my-roadmap"}>MyRoadmap</Link>
+          </Button>
+          <UserButton />
+        </div>
       </SignedIn>
       <SignedOut>{/* <SignInButton > */}</SignedOut>
     </>

@@ -9,6 +9,7 @@ export async function GET(req: Request) {
     const category = url.searchParams.get("category");
 
     let data;
+
     // await db.roadmap.deleteMany();
     // await db.roadmapBlock.deleteMany();
 
