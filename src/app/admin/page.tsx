@@ -13,12 +13,16 @@ import { RoadmapData } from "@/interfaces/api-responses";
 import axios from "axios";
 import { toast } from "@/components/shadcn/use-toast";
 import ApproveRow from "@/components/custom/approve-row";
+import Analysis from "@/components/custom/Analysis";
+import Loader from "@/components/custom/loader";
+import { set } from "date-fns";
 
 const Admin = () => {
   const [roadmap, setRoadmap] = useState<RoadmapData[]>();
+  const [loading, setLoading] = useState(true);
 
   const fetchRoadmaps = () => {
-    console.log(roadmap);
+    setLoading(true);
     axios
       .get(`/api/admin/submitions`)
       .then((res) => {
@@ -30,19 +34,25 @@ const Admin = () => {
           variant: "destructive",
         });
       })
-      .finally(() => {});
+      .finally(() => setLoading(false));
   };
 
-  console.log(roadmap);
-
   useEffect(fetchRoadmaps, []);
-  if (!roadmap) return null;
+  // if (!roadmap) return null;
+  if (loading)
+    return (
+      <div className="flex justify-center items-center h-[650px] w-full">
+        <Loader />
+      </div>
+    );
   return (
-    <div className='flex mt-10  className="grid grid-cols-2 px-4 gap-4"'>
-      <div className="w-full h-40"></div>
-      <div className="border rounded-md  w-full ">
+    <div className=" mt-10 flex  flex-cols-2 px-4 gap-3">
+      <div className="border rounded-md p-3 h-fit w-full h-40">
+        <Analysis />
+      </div>
+      <div className="border rounded-md h-fit  w-full ">
         <Table>
-          {/* <TableCaption>A list of your recent invoices.</TableCaption> */}
+          <TableCaption className="p-6">Not any Pendding Roadmap.</TableCaption>
           <TableHeader>
             <TableRow>
               <TableHead className="w-[100px]">Sr.No</TableHead>
@@ -54,37 +64,27 @@ const Admin = () => {
             </TableRow>
           </TableHeader>
 
-          <TableBody className="w-full">
-            {roadmap.length === 0 ? (
-              <div className="flex justify-start w-full ">
-                <p className="text-center w-full p-3 m-auto ">
-                  No Roadmaps found
-                </p>
-              </div>
-            ) : (
-              <>
-                {roadmap.map((e, i) => {
-                  return (
-                    <TableRow key={e.id} className="cursor-pointer w-full">
-                      <TableCell className="= font-medium ">{i + 1}</TableCell>
-                      <TableCell>{e.name}</TableCell>
-                      <TableCell>
-                        {e.userName === "montumali" ? "EduSync" : e.userName}
-                      </TableCell>
-                      <TableCell>
-                        {new Date(e.createdAt).getDate()}/
-                        {new Date(e.createdAt).getMonth() + 1}/
-                        {new Date(e.createdAt).getFullYear()}
-                      </TableCell>
-                      <TableCell className="">{e.blocks.length}</TableCell>
-                      <TableCell>
-                        <ApproveRow {...e} />
-                      </TableCell>
-                    </TableRow>
-                  );
-                })}
-              </>
-            )}
+          <TableBody className="w-fit h-fit">
+            {roadmap.map((e, i) => {
+              return (
+                <TableRow key={e.id} className="cursor-pointer w-full">
+                  <TableCell className="= font-medium ">{i + 1}</TableCell>
+                  <TableCell>{e.name}</TableCell>
+                  <TableCell>
+                    {e.userName === "montumali" ? "EduSync" : e.userName}
+                  </TableCell>
+                  <TableCell>
+                    {new Date(e.createdAt).getDate()}/
+                    {new Date(e.createdAt).getMonth() + 1}/
+                    {new Date(e.createdAt).getFullYear()}
+                  </TableCell>
+                  <TableCell className="">{e.blocks.length}</TableCell>
+                  <TableCell>
+                    <ApproveRow {...e} />
+                  </TableCell>
+                </TableRow>
+              );
+            })}
           </TableBody>
         </Table>
       </div>

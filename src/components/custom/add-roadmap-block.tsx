@@ -12,14 +12,21 @@ export default function AddRoadmapBlock(props: {
 }) {
   return (
     <div className="border p-4 ">
-      <Input
-        placeholder="Type your title here."
-        className="mb-2"
-        onChange={(e) =>
-          props.handleValueChange(props.index, undefined, e.target.value)
-        }
-        value={props.data?.name || ""}
-      />
+      <div className="flex gap-5">
+        <Input
+          placeholder="Type your title here."
+          className="mb-2 "
+          onChange={(e) =>
+            props.handleValueChange(props.index, undefined, e.target.value)
+          }
+          value={props.data?.name || ""}
+        />
+        <Input
+          placeholder="Estimated Time In Week"
+          className="mb-2 w-30"
+          type="number"
+        />
+      </div>
       <Editor
         index={props.index}
         handleValueChange={props.handleValueChange}

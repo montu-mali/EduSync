@@ -6,8 +6,8 @@ import { TextLoop } from "react-text-loop-next";
 
 export default function AlertDialogDemo() {
   return (
-    <section className="w-full h-[calc(100vh_-_72px)] relative flex items-center px-4 justify-between">
-      <div className="imgs relative w-[45%]">
+    <section className="w-full h-[calc(100vh_-_72px)] relative grid items-center px-4  justify-center  md:flex justify-between">
+      <div className="imgs relative w-[90%] flex justify-center md:w-[45%]">
         <img
           src="/collaborate.svg"
           className="select-none pointer-events-none w-full"
@@ -20,7 +20,7 @@ export default function AlertDialogDemo() {
         />
       </div>
 
-      <div className="w-[45%]">
+      <div className="w-[45%] ">
         <h1 className="text-4xl font-semibold text-muted-foreground">
           <span className="mb-6 block">Find meaningful</span>
           <TextLoop
