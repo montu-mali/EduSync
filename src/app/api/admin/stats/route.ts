@@ -33,6 +33,6 @@ export async function GET(req: Request) {
     });
   } catch (error) {
     console.error(error);
-    return NextResponse.json({ success: false, data: null });
+    return NextResponse.json({ success: false, data: null }, { status: 400 });
   }
 }

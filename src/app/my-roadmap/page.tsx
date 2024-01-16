@@ -3,7 +3,6 @@ import React, { useEffect, useState } from "react";
 import {
   Table,
   TableBody,
-  TableCaption,
   TableCell,
   TableHead,
   TableHeader,
@@ -13,18 +12,16 @@ import { useParams, useRouter } from "next/navigation";
 import axios from "axios";
 import { toast } from "@/components/shadcn/use-toast";
 import { RoadmapData } from "@/interfaces/api-responses";
+import Loader from "@/components/custom/loader";
 
 function MyRoadmap() {
   const router = useRouter();
-  const qs = useParams();
-  let userId = "user_2ahmghjz8LkiZrenGQKvYs5f4Qf";
-  let slugId = "javascriptnkuceeycp2bmximpdn27ib";
+  const [loading, setLoading] = useState(true);
   const [roadmap, setRoadmap] = useState<RoadmapData[]>();
-  let slug = qs.slug;
 
   const fetchRoadmaps = () => {
-    // setLoading(true);
-    console.log(roadmap);
+    setLoading(true);
+
     axios
       .get(`/api/my/roadmap`)
       .then((res) => {
@@ -37,14 +34,21 @@ function MyRoadmap() {
         });
       })
       .finally(() => {
-        // setLoading(false);
+        setLoading(false);
       });
   };
 
-  console.log(roadmap);
-
   useEffect(fetchRoadmaps, []);
+
+  if (loading)
+    return (
+      <div className="flex justify-center items-center h-[650px] w-full">
+        <Loader />
+      </div>
+    );
+
   if (!roadmap) return null;
+
   return (
     <div className="px-5 py-5">
       <h1 className="text-2xl">My Roadmaps</h1>

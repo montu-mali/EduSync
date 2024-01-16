@@ -1,36 +1,37 @@
 "use client";
-import {
-  AlertDialog,
-  AlertDialogAction,
-  AlertDialogCancel,
-  AlertDialogContent,
-  AlertDialogDescription,
-  AlertDialogFooter,
-  AlertDialogHeader,
-  AlertDialogTitle,
-  AlertDialogTrigger,
-} from "@/components/shadcn/alert-dialog";
+
 import { Button } from "@/components/shadcn/button";
+import Link from "next/link";
+import { TextLoop } from "react-text-loop-next";
 
 export default function AlertDialogDemo() {
   return (
-    <AlertDialog>
-      <AlertDialogTrigger asChild>
-        <Button variant="outline">Show Dialog</Button>
-      </AlertDialogTrigger>
-      <AlertDialogContent>
-        <AlertDialogHeader>
-          <AlertDialogTitle>Are you absolutely sure?</AlertDialogTitle>
-          <AlertDialogDescription>
-            This action cannot be undone. This will permanently delete your
-            account and remove your data from our servers.
-          </AlertDialogDescription>
-        </AlertDialogHeader>
-        <AlertDialogFooter>
-          <AlertDialogCancel>Cancel</AlertDialogCancel>
-          <AlertDialogAction>Continue</AlertDialogAction>
-        </AlertDialogFooter>
-      </AlertDialogContent>
-    </AlertDialog>
+    <section className="w-full h-[calc(100vh_-_72px)] relative flex items-center px-4 justify-between">
+      <div className="imgs relative w-[45%]">
+        <img
+          src="/collaborate.svg"
+          className="select-none pointer-events-none w-full"
+          alt="illustration"
+        />
+        <img
+          src="/pattern.svg"
+          className="absolute select-none pointer-events-none home-pattern top-0 w-full"
+          alt="pattern"
+        />
+      </div>
+
+      <div className="w-[45%]">
+        <h1 className="text-4xl font-semibold text-muted-foreground">
+          <span className="mb-6 block">Find meaningful</span>
+          <TextLoop
+            className="text-7xl font-bold text-accent-foreground"
+            children={["Roadmaps", "Guides", "Tutorials", "Courses"]}
+          />
+        </h1>
+        <Link href={"/roadmaps"}>
+          <Button className="mt-6">Explore</Button>
+        </Link>
+      </div>
+    </section>
   );
 }
