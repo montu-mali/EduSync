@@ -7,7 +7,7 @@ export async function GET(req: Request) {
     const url = new URL(req.url);
 
     const { userId } = getAuth(req as any);
-    console.log(userId);
+
     let data;
 
     if (userId) {
@@ -16,10 +16,10 @@ export async function GET(req: Request) {
         include: { blocks: true },
       });
     } else {
-      return NextResponse.json({ success: false, data: null });
+      return NextResponse.json({ success: false, data: null }, { status: 400 });
     }
     return NextResponse.json({ success: true, data });
   } catch (error) {
-    return NextResponse.json({ success: false, data: null });
+    return NextResponse.json({ success: false, data: null }, { status: 400 });
   }
 }

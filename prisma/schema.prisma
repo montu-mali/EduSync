@@ -23,7 +23,7 @@ model Roadmap {
   updatedAt DateTime       @updatedAt
   tags      String[]
 
-  @@index([slug])
+  @@unique([slug])
 }
 
 model RoadmapBlock {

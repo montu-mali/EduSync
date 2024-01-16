@@ -4,13 +4,7 @@ import { ThemeProvider } from "next-themes";
 import React from "react";
 import { ThemeToggle } from "./theme-toggle";
 import { Button } from "../shadcn/button";
-import {
-  SignIn,
-  SignInButton,
-  SignOutButton,
-  SignUpButton,
-  useAuth,
-} from "@clerk/nextjs";
+import { SignInButton, SignUpButton, useAuth } from "@clerk/nextjs";
 import UserProfile from "@/components/custom/user-profile";
 import Link from "next/link";
 
@@ -18,21 +12,31 @@ function Navbar() {
   const { isSignedIn } = useAuth();
 
   return (
-    <nav className="flex justify-between items-center px-4 py-4">
-      <div className="logo text-2xl">logo</div>
+    <nav className="flex justify-between items-center px-4 py-4 relative">
+      <Link href={"/"} className="logo text-2xl">
+        <img src="/logo.svg" alt="logo" width={160} />
+      </Link>
 
-      <ul className="md:flex block gap-3  md:">
+      <ul className="md:flex block gap-5 absolute left-1/2 -translate-x-1/2">
         <li className="cursor-pointer">
-          <Link href="/">Home</Link>
+          <Link className="hover:text-blue-500" href="/">
+            Home
+          </Link>
         </li>
         <li className="cursor-pointer">
-          <Link href="/roadmaps">Roadmap</Link>
+          <Link className="hover:text-blue-500" href="/roadmaps">
+            Roadmap
+          </Link>
         </li>
         <li className="cursor-pointer">
-          <Link href="/test">Create</Link>
+          <Link className="hover:text-blue-500" href="/roadmaps/create">
+            Create
+          </Link>
         </li>
         <li className="cursor-pointer">
-          <Link href="/about">About</Link>
+          <Link className="hover:text-blue-500" href="/about">
+            About
+          </Link>
         </li>
       </ul>
       <div className="flex items-center gap-3">

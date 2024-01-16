@@ -79,6 +79,10 @@
   }
 }
 
+.dark .home-pattern {
+  filter: invert(1);
+}
+
 .ql-toolbar.ql-snow,
 .ql-container {
   border-color: inherit !important;
@@ -104,35 +108,50 @@
   display: block;
   text-align: left;
   padding-left: 30px;
+  line-height: 30px;
 }
 .roadmap-content h1 {
   font-size: 32px;
+  margin: 15px 0;
+}
+.roadmap-content img {
+  max-width: 100%;
+  border-radius: 5px;
+  margin: 15px 0;
 }
 .roadmap-content h2 {
   font-size: 24px;
+  margin: 15px 0;
 }
 .roadmap-content h3 {
   font-size: 20.8px;
+  margin: 15px 0;
 }
 .roadmap-content h4 {
   font-size: 16px;
+  margin: 15px 0;
 }
 .roadmap-content h5 {
   font-size: 12.8px;
+  margin: 15px 0;
 }
 .roadmap-content h6 {
   font-size: 11.2px;
+  margin: 15px 0;
 }
 .roadmap-content p {
   font-size: 16px;
+  margin: 10px 0;
 }
 .roadmap-content ul,
 .roadmap-content ol {
   padding-left: 15px;
+  margin: 10px 0;
 }
 .roadmap-content ul li,
 .roadmap-content ol li {
-  font-size: 20px;
+  font-size: 16px;
+  margin: 8px 0;
 }
 .roadmap-content a {
   color: #054895;
