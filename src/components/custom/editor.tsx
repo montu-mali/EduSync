@@ -19,7 +19,7 @@ export function Editor({ handleValueChange, content, index }: EditorProps) {
         ssr: false,
         loading: () => <Spinner />,
       }),
-    [],
+    []
   );
 
   useEffect(() => {
@@ -31,6 +31,7 @@ export function Editor({ handleValueChange, content, index }: EditorProps) {
   return (
     <ReactQuill
       // modules={[{}]}
+      className="text-gray-500"
       theme="snow"
       value={content}
       onChange={(e) => handleValueChange(index, e)}

@@ -49,7 +49,10 @@ const OneMap = () => {
     <>
       <div className="py-10 px-5 max-w-[800px]  m-auto text-center text-4xl">
         <div className="mb-16">
-          <h1>{roadmap.name}</h1>
+          <h1 className="">{roadmap.name}</h1>
+          <p className="text-xl italic text-right mt-5 mr-3">
+            -By {roadmap.userName}
+          </p>
         </div>
         {roadmap.blocks.map((e) => {
           return (

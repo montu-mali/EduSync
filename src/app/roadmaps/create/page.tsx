@@ -8,6 +8,7 @@ import axios from "axios";
 import { useAuth, useUser } from "@clerk/nextjs";
 import { useToast } from "@/components/shadcn/use-toast";
 import AddRoadmapBlock from "@/components/custom/add-roadmap-block";
+import { useRouter } from "next/navigation";
 
 interface FormInput {
   name: string;
@@ -22,6 +23,7 @@ export default function Page() {
   const { userId, has } = useAuth();
   const { toast } = useToast();
   const { user } = useUser();
+  const router = useRouter();
 
   const handleSave = () => {
     axios
@@ -32,7 +34,11 @@ export default function Page() {
         blocks: form.blocks,
       })
       .then((res) => {
-        toast({ title: "Roadmap created successfully" });
+        toast({
+          title: "Roadmap created successfully ✅",
+          variant: "default",
+        });
+        router.refresh();
       })
       .catch((err) => {
         toast({ title: "Something went wrong!", variant: "destructive" });
@@ -66,13 +72,15 @@ export default function Page() {
 
   return (
     <section className="p-4 max-w-[1000px] mx-auto">
-      <Input
-        placeholder="Enter roadmap name here"
-        className="mb-6 h-12"
-        onChange={(e) => {
-          setForm((prev) => ({ ...prev, name: e.target.value }));
-        }}
-      />
+      <div className="p-3 mb-5">
+        <Input
+          placeholder="Enter roadmap name here"
+          className="mb-6 h-12 "
+          onChange={(e) => {
+            setForm((prev) => ({ ...prev, name: e.target.value }));
+          }}
+        />
+      </div>
       {form.blocks.map((_data, i) => (
         <AddRoadmapBlock
           key={i}

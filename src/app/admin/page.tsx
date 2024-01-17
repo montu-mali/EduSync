@@ -46,7 +46,7 @@ const Admin = () => {
       </div>
     );
   return (
-    <div className=" mt-10 flex  flex-cols-2 px-4 gap-3">
+    <div className="grid gap-10  md:flex mt-10  flex-cols-2 px-4 md:gap-3">
       <div className="border rounded-md p-3 h-fit w-full h-40">
         <Analysis />
       </div>
