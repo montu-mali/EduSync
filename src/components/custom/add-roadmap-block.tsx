@@ -8,8 +8,23 @@ import { CircleDot } from "lucide-react";
 
 export default function AddRoadmapBlock(props: {
   index: number;
-  data?: { name: string; content: string };
-  handleValueChange: (index: number, value?: string, name?: string) => void;
+  data?: {
+    name: string;
+    content: string;
+    assignment: string;
+    aproxDays: number;
+  };
+  handleValueChange: (
+    index: number,
+    value?: string,
+    name?: string,
+    aproxDays?: number
+  ) => void;
+  handleAssignmentChange: (
+    index: number,
+    value?: string,
+    name?: string
+  ) => void;
 }) {
   return (
     <>
@@ -33,6 +48,15 @@ export default function AddRoadmapBlock(props: {
               placeholder="Estimated Time In Week"
               className="w-25"
               type="number"
+              onChange={(e) =>
+                props.handleValueChange(
+                  props.index,
+                  undefined,
+                  undefined,
+                  Number(e.target.value)
+                )
+              }
+              value={props.data?.aproxDays || 0}
             />
           </div>
           <div className="border rounded-md">
@@ -47,8 +71,8 @@ export default function AddRoadmapBlock(props: {
             <p className="p-2 text-md">Add Assignment 📝</p>
             <Editor
               index={props.index}
-              handleValueChange={props.handleValueChange}
-              content={props.data?.content || ""}
+              handleValueChange={props.handleAssignmentChange}
+              content={props.data?.assignment || ""}
             />
           </div>
         </div>

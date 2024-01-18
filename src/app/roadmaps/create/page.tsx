@@ -12,13 +12,18 @@ import { useRouter } from "next/navigation";
 
 interface FormInput {
   name: string;
-  blocks: { name: string; content: string }[];
+  blocks: {
+    name: string;
+    content: string;
+    assignment: string;
+    aproxDays: number;
+  }[];
 }
 
 export default function Page() {
   const [form, setForm] = useState<FormInput>({
     name: "",
-    blocks: [{ content: "", name: "" }],
+    blocks: [{ content: "", name: "", assignment: "", aproxDays: 0 }],
   });
   const { userId, has } = useAuth();
   const { toast } = useToast();
@@ -58,7 +63,8 @@ export default function Page() {
   const handleContentChange = (
     index: number,
     value?: string,
-    name?: string
+    name?: string,
+    aproxDays?: number
   ) => {
     const blocks = [...form.blocks];
     if (value) {
@@ -67,8 +73,28 @@ export default function Page() {
     if (name) {
       blocks[index] = { ...blocks[index], name: name };
     }
+    if (aproxDays) {
+      blocks[index] = { ...blocks[index], aproxDays: aproxDays };
+    }
     setForm((prev) => ({ ...prev, blocks }));
   };
+
+  const handleAssignmentChange = (
+    index: number,
+    value?: string,
+    name?: string
+  ) => {
+    const blocks = [...form.blocks];
+    if (value) {
+      blocks[index] = { ...blocks[index], assignment: value };
+    }
+    if (name) {
+      blocks[index] = { ...blocks[index], name: name };
+    }
+    setForm((prev) => ({ ...prev, blocks }));
+  };
+
+  console.log(form);
 
   return (
     <section className="p-4 max-w-[1000px] mx-auto">
@@ -87,6 +113,7 @@ export default function Page() {
           index={i}
           data={_data}
           handleValueChange={handleContentChange}
+          handleAssignmentChange={handleAssignmentChange}
         />
       ))}
 
@@ -96,7 +123,10 @@ export default function Page() {
         onClick={() =>
           setForm((prev) => ({
             ...prev,
-            blocks: [...prev.blocks, { name: "", content: "" }],
+            blocks: [
+              ...prev.blocks,
+              { name: "", content: "", assignment: "", aproxDays: 0 },
+            ],
           }))
         }
       >

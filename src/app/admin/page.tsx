@@ -65,7 +65,7 @@ const Admin = () => {
           </TableHeader>
 
           <TableBody className="w-fit h-fit">
-            {roadmap.map((e, i) => {
+            {roadmap?.map((e, i) => {
               return (
                 <TableRow key={e.id} className="cursor-pointer w-full">
                   <TableCell className="= font-medium ">{i + 1}</TableCell>

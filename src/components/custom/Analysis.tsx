@@ -1,11 +1,10 @@
 import React, { useEffect, useState } from "react";
-import { Data } from "../../interfaces/api-responses";
 import axios from "axios";
 import { toast } from "../shadcn/use-toast";
 import Loader from "./loader";
 
 const Analysis = () => {
-  const [analysis, setAnalysis] = useState<Data>();
+  const [analysis, setAnalysis] = useState<any>();
   const [loading, setLoading] = useState(true);
 
   const fetchAnalysisData = () => {

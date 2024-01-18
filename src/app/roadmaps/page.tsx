@@ -41,9 +41,9 @@ function Page() {
     );
 
   return (
-    <div className="grid ">
-      <h1 className=" text-3xl px-4 gap-4 py-5">Language</h1>
-      <div className="grid grid-cols-4 px-4 gap-4">
+    <div className="px-10  md:px-20 grid xl:px-40   ">
+      <h1 className=" text-2xl text-center px-4 gap-4 py-5">Language</h1>
+      <div className="grid grid-cols-2 gap-3 md:grid-cols-3 xl:grid-cols-4  flex-wrap">
         {roadmaps?.map((e, i) => (
           <Box
             key={i}
@@ -63,10 +63,13 @@ function Box(props: { name: string; category: string; count: number }) {
   return (
     <Link
       href={`/roadmaps/${props.category}`}
-      className="p-5 py-5 border grid justify-center items-center rounded-md hover:bg-muted"
+      className="p-2  border grid justify-center text-center items-center rounded-md hover:bg-muted"
     >
       <h2 className="text-xl capitalize"> {props.name}</h2>
-      <h3 className="flex justify-center py-3"> {props.count || 0} Roadmap</h3>
+      <h3 className="flex text-sm justify-center py-2">
+        {" "}
+        {props.count || 0} Roadmap
+      </h3>
     </Link>
   );
 }
