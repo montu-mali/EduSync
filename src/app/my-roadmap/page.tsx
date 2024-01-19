@@ -8,7 +8,7 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/shadcn/table";
-import { useParams, useRouter } from "next/navigation";
+import { useRouter } from "next/navigation";
 import axios from "axios";
 import { toast } from "@/components/shadcn/use-toast";
 import { RoadmapData } from "@/interfaces/api-responses";
