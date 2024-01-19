@@ -49,7 +49,10 @@ const OneMap = () => {
     <>
       <div className="py-10 px-5 max-w-[800px]  m-auto text-center text-4xl">
         <div className="mb-16">
-          <h1>{roadmap.name}</h1>
+          <h1 className="">{roadmap.name}</h1>
+          <p className="text-xl italic text-right mt-5 mr-3">
+            -By {roadmap.userName}
+          </p>
         </div>
         {roadmap.blocks.map((e) => {
           return (
@@ -61,7 +64,14 @@ const OneMap = () => {
               />
               <div className="  flex flex-col  justify-start py-4 px-1 gap-10 ">
                 <div className=" border rounded-2xl p-5">
-                  <h3 className="text-left text-2xl">{e.name}</h3>
+                  <div className="flex justify-between mb-10">
+                    <h3 className="text-left text-2xl">{e.name}</h3>
+
+                    <span className="text-left text-sm border p-2 rounded-md">
+                      {" "}
+                      Estimate Time : 4 week
+                    </span>
+                  </div>
                   <div className="roadmap-content ">{parser(e.content)}</div>
                 </div>
               </div>

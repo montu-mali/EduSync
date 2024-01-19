@@ -31,13 +31,15 @@ import { toast } from "../shadcn/use-toast";
 import { Check, Eye, X } from "lucide-react";
 import * as CollapsiblePrimitive from "@radix-ui/react-collapsible";
 import { Input } from "../shadcn/input";
+import { useRouter } from "next/navigation";
 
 function ApproveRow(props: RoadmapData) {
   const [roadmap, setRoadmap] = useState<RoadmapData[]>();
   const [category, setCategory] = useState<string | undefined>(undefined);
   const [customCategory, setCustomCategory] = useState<string | undefined>(
-    undefined,
+    undefined
   );
+  const router = useRouter();
 
   const fetchRoadmaps = () => {
     axios
@@ -68,8 +70,9 @@ function ApproveRow(props: RoadmapData) {
         category: customCategory || category,
       })
       .then((res) => {
-        toast({ description: "Updated" });
+        toast({ description: "Approved Roadmap" });
         fetchRoadmaps();
+        router.push("/admin");
       })
       .catch(() => {
         toast({ description: "Error", variant: "destructive" });

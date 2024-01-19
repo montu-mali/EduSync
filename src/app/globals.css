@@ -111,7 +111,7 @@
   line-height: 30px;
 }
 .roadmap-content h1 {
-  font-size: 32px;
+  font-size: 26px;
   margin: 15px 0;
 }
 .roadmap-content img {
@@ -120,16 +120,21 @@
   margin: 15px 0;
 }
 .roadmap-content h2 {
-  font-size: 24px;
+  font-size: 20px;
   margin: 15px 0;
 }
 .roadmap-content h3 {
-  font-size: 20.8px;
+  font-size: 18px;
   margin: 15px 0;
 }
 .roadmap-content h4 {
   font-size: 16px;
   margin: 15px 0;
+}
+.roadmap-content pre {
+  font-size: 16px;
+  margin: 15px 0;
+  text-wrap: wrap;
 }
 .roadmap-content h5 {
   font-size: 12.8px;
@@ -140,17 +145,17 @@
   margin: 15px 0;
 }
 .roadmap-content p {
-  font-size: 16px;
+  font-size: 13px;
   margin: 10px 0;
 }
 .roadmap-content ul,
 .roadmap-content ol {
-  padding-left: 15px;
+  padding-left: 14px;
   margin: 10px 0;
 }
 .roadmap-content ul li,
 .roadmap-content ol li {
-  font-size: 16px;
+  font-size: 14px;
   margin: 8px 0;
 }
 .roadmap-content a {
@@ -174,6 +179,11 @@
 }
 .roadmap-content-mini h4 {
   font-size: 15px;
+}
+.roadmap-content-mini pre {
+  font-size: 15px;
+  margin: 15px 0;
+  text-wrap: wrap;
 }
 .roadmap-content-mini h5 {
   font-size: 12.8px;

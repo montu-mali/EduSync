@@ -52,19 +52,19 @@ function CategoryPage() {
     );
 
   return (
-    <div className="px-5 py-5">
+    <div className="px-20 py-5">
       <h1 className="text-xl">
         <span className="capitalize">
           {decodeURIComponent((qs?.category as string) || "")}
         </span>{" "}
         Roadmaps
       </h1>
-      <Table className="py-5 mt-6">
+      <Table className="py-5 mt-6 border rounded-md p-4">
         <TableCaption className="py-5 px-5">
           A list of all the roadmaps in the {qs?.category} category
         </TableCaption>
-        <TableHeader className="from-neutral-700">
-          <TableRow>
+        <TableHeader className="from-neutral-700 hover:bg-none">
+          <TableRow className="">
             <TableHead>Career </TableHead>
             <TableHead>Start</TableHead>
             <TableHead>Time Taken⌛</TableHead>
@@ -72,11 +72,11 @@ function CategoryPage() {
             <TableHead className="text-right ">Name🧑‍💻</TableHead>
           </TableRow>
         </TableHeader>
-        <TableBody>
+        <TableBody className="py-10">
           {roadmaps?.map((roadmap) => (
             <TableRow
               key={roadmap.slug}
-              className="cursor-pointer "
+              className="cursor-pointer py-10 "
               onClick={() => push(`/roadmaps/${qs?.category}/${roadmap.slug}`)}
             >
               <TableCell className="font-medium">{roadmap.name}</TableCell>

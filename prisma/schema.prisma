@@ -27,14 +27,15 @@ model Roadmap {
 }
 
 model RoadmapBlock {
-  id        String   @id @default(auto()) @map("_id") @db.ObjectId
-  name      String
-  content   String?
-  aproxDays Int?
-  Roadmap   Roadmap? @relation(fields: [roadmapId], references: [id])
-  roadmapId String?  @db.ObjectId
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
+  id         String   @id @default(auto()) @map("_id") @db.ObjectId
+  name       String
+  content    String?
+  aproxDays  Int?
+  assignment String?
+  Roadmap    Roadmap? @relation(fields: [roadmapId], references: [id])
+  roadmapId  String?  @db.ObjectId
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
 }
 
 enum Status {

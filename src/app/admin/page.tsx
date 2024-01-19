@@ -14,12 +14,15 @@ import axios from "axios";
 import { toast } from "@/components/shadcn/use-toast";
 import ApproveRow from "@/components/custom/approve-row";
 import Analysis from "@/components/custom/Analysis";
+import Loader from "@/components/custom/loader";
+import { set } from "date-fns";
 
 const Admin = () => {
   const [roadmap, setRoadmap] = useState<RoadmapData[]>();
+  const [loading, setLoading] = useState(true);
 
   const fetchRoadmaps = () => {
-    console.log(roadmap);
+    setLoading(true);
     axios
       .get(`/api/admin/submitions`)
       .then((res) => {
@@ -31,33 +34,38 @@ const Admin = () => {
           variant: "destructive",
         });
       })
-      .finally(() => {});
+      .finally(() => setLoading(false));
   };
 
   useEffect(fetchRoadmaps, []);
-  if (!roadmap) return null;
+  // if (!roadmap) return null;
+  if (loading)
+    return (
+      <div className="flex justify-center items-center h-[650px] w-full">
+        <Loader />
+      </div>
+    );
   return (
-    <div className=" mt-10 flex  grid-cols-2 px-4 gap-2">
+    <div className="grid gap-10  md:flex mt-10  flex-cols-2 px-4 md:gap-3">
       <div className="border rounded-md p-3 h-fit w-full h-40">
         <Analysis />
       </div>
       <div className="border rounded-md h-fit  w-full ">
         <Table>
-          {roadmap.length === 0 ? (
-            <TableCaption className="py-5">No Roadmaps Found.</TableCaption>
-          ) : null}
+          <TableCaption className="p-6">Not any Pendding Roadmap.</TableCaption>
           <TableHeader>
             <TableRow>
               <TableHead className="w-[100px]">Sr.No</TableHead>
               <TableHead>Name</TableHead>
               <TableHead>Submiter</TableHead>
               <TableHead>Submited At</TableHead>
+              {/* <TableHead>klklkl</TableHead> */}
               <TableHead>Blocks</TableHead>
             </TableRow>
           </TableHeader>
 
-          <TableBody className="w-full">
-            {roadmap.map((e, i) => {
+          <TableBody className="w-fit h-fit">
+            {roadmap?.map((e, i) => {
               return (
                 <TableRow key={e.id} className="cursor-pointer w-full">
                   <TableCell className="= font-medium ">{i + 1}</TableCell>

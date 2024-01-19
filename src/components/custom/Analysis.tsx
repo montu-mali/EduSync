@@ -1,12 +1,14 @@
 import React, { useEffect, useState } from "react";
-import { Data } from "../../interfaces/api-responses";
 import axios from "axios";
 import { toast } from "../shadcn/use-toast";
+import Loader from "./loader";
 
 const Analysis = () => {
-  const [analysis, setAnalysis] = useState<Data>();
+  const [analysis, setAnalysis] = useState<any>();
+  const [loading, setLoading] = useState(true);
 
   const fetchAnalysisData = () => {
+    setLoading(true);
     axios
       .get(`/api/admin/stats`)
       .then((res) => {
@@ -18,14 +20,20 @@ const Analysis = () => {
           variant: "destructive",
         });
       })
-      .finally(() => {});
+      .finally(() => setLoading(false));
   };
 
   useEffect(fetchAnalysisData, []);
 
-  if (!analysis) {
-    return null;
-  }
+  // if (!analysis) {
+  //   return null;
+  // }
+  if (loading)
+    return (
+      <div className="flex justify-center items-center  w-full">
+        <Loader />
+      </div>
+    );
 
   return (
     <div className="h-fit">
