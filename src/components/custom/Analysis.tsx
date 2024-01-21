@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from "react";
+<<<<<<< HEAD
 import axios from "axios";
 import { toast } from "../shadcn/use-toast";
 import Loader from "./loader";
@@ -9,6 +10,16 @@ const Analysis = () => {
 
   const fetchAnalysisData = () => {
     setLoading(true);
+=======
+import { Data } from "../../interfaces/api-responses";
+import axios from "axios";
+import { toast } from "../shadcn/use-toast";
+
+const Analysis = () => {
+  const [analysis, setAnalysis] = useState<Data>();
+
+  const fetchAnalysisData = () => {
+>>>>>>> main
     axios
       .get(`/api/admin/stats`)
       .then((res) => {
@@ -20,11 +31,16 @@ const Analysis = () => {
           variant: "destructive",
         });
       })
+<<<<<<< HEAD
       .finally(() => setLoading(false));
+=======
+      .finally(() => {});
+>>>>>>> main
   };
 
   useEffect(fetchAnalysisData, []);
 
+<<<<<<< HEAD
   // if (!analysis) {
   //   return null;
   // }
@@ -34,6 +50,11 @@ const Analysis = () => {
         <Loader />
       </div>
     );
+=======
+  if (!analysis) {
+    return null;
+  }
+>>>>>>> main
 
   return (
     <div className="h-fit">

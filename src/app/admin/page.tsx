@@ -14,8 +14,11 @@ import axios from "axios";
 import { toast } from "@/components/shadcn/use-toast";
 import ApproveRow from "@/components/custom/approve-row";
 import Analysis from "@/components/custom/Analysis";
+<<<<<<< HEAD
 import Loader from "@/components/custom/loader";
 import { set } from "date-fns";
+=======
+>>>>>>> main
 
 const Admin = () => {
   const [roadmap, setRoadmap] = useState<RoadmapData[]>();
@@ -46,26 +49,40 @@ const Admin = () => {
       </div>
     );
   return (
+<<<<<<< HEAD
     <div className="grid gap-10  md:flex mt-10  flex-cols-2 px-4 md:gap-3">
+=======
+    <div className=" mt-10 flex  grid-cols-2 px-4 gap-2">
+>>>>>>> main
       <div className="border rounded-md p-3 h-fit w-full h-40">
         <Analysis />
       </div>
       <div className="border rounded-md h-fit  w-full ">
         <Table>
+<<<<<<< HEAD
           <TableCaption className="p-6">Not any Pendding Roadmap.</TableCaption>
+=======
+          {roadmap.length === 0 ? (
+            <TableCaption className="py-5">No Roadmaps Found.</TableCaption>
+          ) : null}
+>>>>>>> main
           <TableHeader>
             <TableRow>
               <TableHead className="w-[100px]">Sr.No</TableHead>
               <TableHead>Name</TableHead>
               <TableHead>Submiter</TableHead>
               <TableHead>Submited At</TableHead>
-              {/* <TableHead>klklkl</TableHead> */}
               <TableHead>Blocks</TableHead>
             </TableRow>
           </TableHeader>
 
+<<<<<<< HEAD
           <TableBody className="w-fit h-fit">
             {roadmap?.map((e, i) => {
+=======
+          <TableBody className="w-full">
+            {roadmap.map((e, i) => {
+>>>>>>> main
               return (
                 <TableRow key={e.id} className="cursor-pointer w-full">
                   <TableCell className="= font-medium ">{i + 1}</TableCell>
