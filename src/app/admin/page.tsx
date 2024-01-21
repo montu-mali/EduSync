@@ -15,9 +15,14 @@ import { toast } from "@/components/shadcn/use-toast";
 import ApproveRow from "@/components/custom/approve-row";
 import Analysis from "@/components/custom/Analysis";
 <<<<<<< HEAD
+<<<<<<< HEAD
 import Loader from "@/components/custom/loader";
 import { set } from "date-fns";
 =======
+>>>>>>> main
+=======
+import Loader from "@/components/custom/loader";
+import { set } from "date-fns";
 >>>>>>> main
 
 const Admin = () => {
@@ -50,9 +55,13 @@ const Admin = () => {
     );
   return (
 <<<<<<< HEAD
+<<<<<<< HEAD
     <div className="grid gap-10  md:flex mt-10  flex-cols-2 px-4 md:gap-3">
 =======
     <div className=" mt-10 flex  grid-cols-2 px-4 gap-2">
+>>>>>>> main
+=======
+    <div className="grid gap-10  md:flex mt-10  flex-cols-2 px-4 md:gap-3">
 >>>>>>> main
       <div className="border rounded-md p-3 h-fit w-full h-40">
         <Analysis />
@@ -60,11 +69,15 @@ const Admin = () => {
       <div className="border rounded-md h-fit  w-full ">
         <Table>
 <<<<<<< HEAD
+<<<<<<< HEAD
           <TableCaption className="p-6">Not any Pendding Roadmap.</TableCaption>
 =======
           {roadmap.length === 0 ? (
             <TableCaption className="py-5">No Roadmaps Found.</TableCaption>
           ) : null}
+>>>>>>> main
+=======
+          <TableCaption className="p-6">Not any Pendding Roadmap.</TableCaption>
 >>>>>>> main
           <TableHeader>
             <TableRow>
@@ -72,16 +85,22 @@ const Admin = () => {
               <TableHead>Name</TableHead>
               <TableHead>Submiter</TableHead>
               <TableHead>Submited At</TableHead>
+              {/* <TableHead>klklkl</TableHead> */}
               <TableHead>Blocks</TableHead>
             </TableRow>
           </TableHeader>
 
+<<<<<<< HEAD
 <<<<<<< HEAD
           <TableBody className="w-fit h-fit">
             {roadmap?.map((e, i) => {
 =======
           <TableBody className="w-full">
             {roadmap.map((e, i) => {
+>>>>>>> main
+=======
+          <TableBody className="w-fit h-fit">
+            {roadmap?.map((e, i) => {
 >>>>>>> main
               return (
                 <TableRow key={e.id} className="cursor-pointer w-full">

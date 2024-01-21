@@ -1,5 +1,8 @@
 import React, { useEffect, useState } from "react";
 <<<<<<< HEAD
+<<<<<<< HEAD
+=======
+>>>>>>> main
 import axios from "axios";
 import { toast } from "../shadcn/use-toast";
 import Loader from "./loader";
@@ -10,6 +13,7 @@ const Analysis = () => {
 
   const fetchAnalysisData = () => {
     setLoading(true);
+<<<<<<< HEAD
 =======
 import { Data } from "../../interfaces/api-responses";
 import axios from "axios";
@@ -19,6 +23,8 @@ const Analysis = () => {
   const [analysis, setAnalysis] = useState<Data>();
 
   const fetchAnalysisData = () => {
+>>>>>>> main
+=======
 >>>>>>> main
     axios
       .get(`/api/admin/stats`)
@@ -32,15 +38,22 @@ const Analysis = () => {
         });
       })
 <<<<<<< HEAD
+<<<<<<< HEAD
       .finally(() => setLoading(false));
 =======
       .finally(() => {});
+>>>>>>> main
+=======
+      .finally(() => setLoading(false));
 >>>>>>> main
   };
 
   useEffect(fetchAnalysisData, []);
 
 <<<<<<< HEAD
+<<<<<<< HEAD
+=======
+>>>>>>> main
   // if (!analysis) {
   //   return null;
   // }
@@ -50,10 +63,13 @@ const Analysis = () => {
         <Loader />
       </div>
     );
+<<<<<<< HEAD
 =======
   if (!analysis) {
     return null;
   }
+>>>>>>> main
+=======
 >>>>>>> main
 
   return (

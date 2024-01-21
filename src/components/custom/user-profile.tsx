@@ -9,9 +9,13 @@ export default function UserProfile() {
     <>
       <SignedIn>
 <<<<<<< HEAD
+<<<<<<< HEAD
         <div className="flex  justify-between items-center w-full">
 =======
         <div className="flex justify-between items-center w-full">
+>>>>>>> main
+=======
+        <div className="flex  justify-between items-center w-full">
 >>>>>>> main
           <Button variant={"outline"}>
             <Link href={"/my-roadmap"}>MyRoadmap</Link>
