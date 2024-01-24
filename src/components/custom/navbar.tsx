@@ -20,7 +20,7 @@ function Navbar() {
   const { isSignedIn } = useAuth();
 
   return (
-    <nav className="flex static justify-between items-center px-4 py-4 relative">
+    <nav className="flex  justify-between items-center px-4 py-4 relative">
       <Link href={"/"} className="logo w-1/3 text-2xl">
         <img src="/logo.svg" alt="logo" width={160} />
       </Link>
@@ -36,7 +36,7 @@ function Navbar() {
           </Link>
         </li>
         <li className="cursor-pointer">
-          <Link className="hover:text-blue-500" href="/roadmaps/create">
+          <Link className="hover:text-blue-500" href="/roadmap/create">
             Create
           </Link>
         </li>
