@@ -5,7 +5,7 @@
   "scripts": {
     "dev": "next dev",
     "dev:t": "next dev --turbo",
-    "build": "next build",
+    "build": "npm run prisma:push && next build",
     "start": "next start",
     "lint": "next lint",
     "prisma:push": "prisma db push"
