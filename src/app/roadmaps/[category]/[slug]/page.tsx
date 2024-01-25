@@ -60,48 +60,53 @@ const OneMap = () => {
             </div>
             {roadmap?.blocks.map((e) => {
               return (
-                <div key={e.id} className="border-l-8   h-fit  relative">
-                  <CircleDot
-                    className="absolute left-[-20px] top-[-17px] text-muted "
-                    size={32}
-                    strokeWidth={4}
-                  />
-                  <div className="  flex flex-col  justify-start py-4 px-1 gap-10 ">
-                    <div className=" border rounded-2xl p-5">
-                      <div className="flex justify-between mb-5">
-                        <h3 className="text-left text-2xl">{e.name}</h3>
-                        {e.aproxDays > 0 && (
-                          <span className="text-left text-sm border p-2 rounded-md">
-                            {" "}
-                            Time : {e.aproxDays}
-                          </span>
-                        )}
-                      </div>
-                      <div className="roadmap-content p-0">
-                        <Accordion type="single" collapsible>
-                          <AccordionItem value="item-1">
-                            <AccordionTrigger>
-                              Content & Resource
-                            </AccordionTrigger>
-                            <AccordionContent>
-                              {parser(e.content)}
-                            </AccordionContent>
-                          </AccordionItem>
-                        </Accordion>
-                        {e.assignment && (
-                          <Accordion type="single" collapsible>
-                            <AccordionItem value="item-1">
-                              <AccordionTrigger>Assignment</AccordionTrigger>
-                              <AccordionContent>
-                                {parser(e.assignment)}
-                              </AccordionContent>
-                            </AccordionItem>
-                          </Accordion>
-                        )}
+                (e.content || e.assignment) && (
+                  <div key={e.id} className="border-l-8   h-fit  relative">
+                    <CircleDot
+                      className="absolute left-[-20px] top-[-17px] text-muted "
+                      size={32}
+                      strokeWidth={4}
+                    />
+                    <div className="  flex flex-col  justify-start py-4 px-1 gap-10 ">
+                      <div className=" border rounded-2xl p-5">
+                        <div className="flex justify-between mb-5">
+                          <h3 className="text-left text-2xl">{e.name}</h3>
+                          {e.aproxDays > 0 && (
+                            <span className="text-left text-sm border p-2 rounded-md">
+                              {" "}
+                              Time : {e.aproxDays}
+                            </span>
+                          )}
+                        </div>
+                        <div className="roadmap-content p-0">
+                          {e.content && (
+                            <Accordion type="single" collapsible>
+                              <AccordionItem value="item-1">
+                                <AccordionTrigger>
+                                  Content & Resource
+                                </AccordionTrigger>
+                                <AccordionContent>
+                                  {parser(e.content)}
+                                </AccordionContent>
+                              </AccordionItem>
+                            </Accordion>
+                          )}
+
+                          {e.assignment && (
+                            <Accordion type="single" collapsible>
+                              <AccordionItem value="item-1">
+                                <AccordionTrigger>Assignment</AccordionTrigger>
+                                <AccordionContent>
+                                  {parser(e.assignment)}
+                                </AccordionContent>
+                              </AccordionItem>
+                            </Accordion>
+                          )}
+                        </div>
                       </div>
                     </div>
                   </div>
-                </div>
+                )
               );
             })}
           </div>

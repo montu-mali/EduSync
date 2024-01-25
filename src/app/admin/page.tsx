@@ -26,6 +26,7 @@ import { formatDistanceToNow, set } from "date-fns";
 import RejectedRm from "@/components/custom/RejectedRm";
 import ContactData from "@/components/custom/ContactData";
 import FeedbackData from "@/components/custom/FeedbackData";
+import AddForumData from "@/components/custom/Add-forum-data";
 
 const Admin = () => {
   const [roadmap, setRoadmap] = useState<RoadmapData[]>();
@@ -113,12 +114,17 @@ const Admin = () => {
                 <RejectedRm />
               </div>
             </div>
-            <div>
+            <div className="flex flex-col gap-5">
               <div className="p-1">
                 <ContactData />
               </div>
               <div className="p-1">
                 <FeedbackData />
+              </div>
+            </div>
+            <div>
+              <div className="p-1">
+                <AddForumData />
               </div>
             </div>
           </div>

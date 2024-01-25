@@ -1,0 +1,65 @@
+"use client";
+import { Button } from "@/components/shadcn/button";
+import { toast } from "@/components/shadcn/use-toast";
+import { Forum } from "@/interfaces/api-responses";
+import axios from "axios";
+import React, { useEffect, useState } from "react";
+
+const Forum = () => {
+  const [forum, setForum] = useState<Forum[]>();
+  const [loading, setLoading] = useState(true);
+
+  const forumData = () => {
+    setLoading(true);
+    axios
+      .get("/api/forum")
+      .then((req) => {
+        setForum(req.data.data);
+      })
+      .catch((err) => {
+        console.log(err);
+        toast({
+          description: "Something went wrong while fetching data!",
+          variant: "destructive",
+        });
+      })
+      .finally(() => setLoading(false));
+  };
+  useEffect(forumData, []);
+
+  console.log(forum);
+
+  return (
+    <div className="min-h-[90vh] flex">
+      <div className="px-5 md:px-[5%] mt-5 lg:px-[15%] flex flex-col gap-20 my-5">
+        <div className="border ">
+          <div className="border-b p-4 text-xl text-center">Coder's Forum</div>
+          <div className="flex flex-col gap-3 p-4 text-center ">
+            <h1 className="text-2xl font-bold">What are we??</h1>
+            <p className="">
+              We provide a platform to all the coders to ask and answer and
+              discuss the coding related question to improve their and other's
+              knowledge! So login now to start the discussion!!
+            </p>
+          </div>
+        </div>
+        <div className="border-t py-10">
+          <h1 className="text-3xl font-bold text-center">Let's Discuss </h1>
+          <div className="grid grid-cols-3 gap-4 mt-10">
+            {forum?.map((e) => (
+              <div className="flex flex-col gap-4 border p-4 rounded-[6px]">
+                <h1 className="text-2xl ">{e.title}</h1>
+                <p>{e.describe}</p>
+                <Button size={"sm"} className="rounded-md w-fit">
+                  Ask Questions
+                </Button>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+export default Forum;
