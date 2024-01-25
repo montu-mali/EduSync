@@ -45,7 +45,7 @@ function ApproveRow(props: RoadmapData) {
     axios
       .get(`/api/admin/submitions`)
       .then((res) => {
-        setRoadmap(res.data.data);
+        setRoadmap(res.data.pending);
       })
       .catch(() => {
         toast({
@@ -72,11 +72,12 @@ function ApproveRow(props: RoadmapData) {
       .then((res) => {
         toast({ description: "Approved Roadmap" });
         fetchRoadmaps();
-        router.push("/admin");
+        window.location.reload();
       })
       .catch(() => {
         toast({ description: "Error", variant: "destructive" });
       });
+    window.location.reload();
   };
   const handleReject = () => {
     axios
@@ -89,6 +90,7 @@ function ApproveRow(props: RoadmapData) {
           variant: "destructive",
         });
         fetchRoadmaps();
+        window.location.reload();
       })
       .catch(() => {
         toast({ description: "Error", variant: "destructive" });
@@ -112,6 +114,8 @@ function ApproveRow(props: RoadmapData) {
         <div className="grid gap-4 py-4">
           <div className="">Created By : {props.userName}</div>
           <div className="">Submite At : {props.createdAt}</div>
+          <div className="">Roadmap Name : {props.name}</div>
+          <div className="">Total blocks : {props.blocks.length}</div>
         </div>
         <div className=" border p-5">
           <h2 className="text-1xl">All Blocks :)</h2>
@@ -126,8 +130,24 @@ function ApproveRow(props: RoadmapData) {
                 <AccordionTrigger className="outline-none">
                   {v.name}
                 </AccordionTrigger>
-                <AccordionContent className="roadmap-content roadmap-content-mini py-5">
-                  {parser(v.content)}
+                <AccordionContent className="roadmap-content roadmap-content-mini ">
+                  {/* {parser(v.content)} */}
+                  <Accordion type="single" collapsible>
+                    <AccordionItem value="item-1">
+                      <AccordionTrigger>Content & Resource</AccordionTrigger>
+                      <AccordionContent>{parser(v.content)}</AccordionContent>
+                    </AccordionItem>
+                  </Accordion>
+                  {v.assignment && (
+                    <Accordion type="single" collapsible>
+                      <AccordionItem value="item-1">
+                        <AccordionTrigger>Assignment</AccordionTrigger>
+                        <AccordionContent>
+                          {parser(v.assignment)}
+                        </AccordionContent>
+                      </AccordionItem>
+                    </Accordion>
+                  )}
                 </AccordionContent>
               </AccordionItem>
             </Accordion>

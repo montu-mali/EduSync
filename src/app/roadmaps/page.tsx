@@ -33,26 +33,37 @@ function Page() {
 
   useEffect(fetchRoadmaps, []);
 
-  if (loading)
-    return (
-      <div className="flex justify-center items-center h-[650px] w-full">
-        <Loader />
-      </div>
-    );
+  // if (loading)
+  //   return (
+  //     <div className="flex justify-center items-center h-[650px] w-full">
+  //       <Loader />
+  //     </div>
+  //   );
 
   return (
-    <div className="px-10  md:px-20 grid xl:px-40   ">
-      <h1 className=" text-2xl text-center px-4 gap-4 py-5">Language</h1>
-      <div className="grid grid-cols-2 gap-3 md:grid-cols-3 xl:grid-cols-4  flex-wrap">
-        {roadmaps?.map((e, i) => (
-          <Box
-            key={i}
-            name={e.category}
-            category={e.category!}
-            count={e.count}
-          />
-        ))}
-      </div>
+    <div className="min-h-[90vh] flex">
+      {loading ? (
+        <div className="flex justify-center items-center h-[650px] w-full">
+          <Loader />
+        </div>
+      ) : (
+        <div className="w-full h-full">
+          {" "}
+          <div className="px-10  md:px-20 grid xl:px-40   ">
+            <h1 className=" text-2xl text-center px-4 gap-4 py-5">Language</h1>
+            <div className="grid grid-cols-2 gap-3 md:grid-cols-3 xl:grid-cols-4  flex-wrap">
+              {roadmaps?.map((e, i) => (
+                <Box
+                  key={i}
+                  name={e.category}
+                  category={e.category!}
+                  count={e.count}
+                />
+              ))}
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

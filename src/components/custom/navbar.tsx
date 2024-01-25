@@ -41,8 +41,8 @@ function Navbar() {
           </Link>
         </li>
         <li className="cursor-pointer">
-          <Link className="hover:text-blue-500" href="/about">
-            About
+          <Link className="hover:text-blue-500" href="/guideBot">
+            S-Bot
           </Link>
         </li>
         <li className="hidden md:block cursor-pointer ">
@@ -80,28 +80,41 @@ function Navbar() {
                     </Link>
                   </li>
                   <li className="cursor-pointer p-3 border-b text-left min-w-full ">
+                    <Link className="hover:text-blue-500" href="/guideBot">
+                      S-Bot
+                    </Link>
+                  </li>
+                  <li className="cursor-pointer p-3 border-b text-left min-w-full ">
                     <Link className="hover:text-blue-500" href="/about">
                       About
                     </Link>
                   </li>
                   <li className="cursor-pointer p-3 border-b text-left min-w-full ">
-                    <Link className="hover:text-blue-500" href="/about">
-                      Trending
+                    <Link
+                      className="hover:text-blue-500"
+                      href="/job-recommender"
+                    >
+                      Job-Recommender
                     </Link>
                   </li>
                   <li className="cursor-pointer p-3 border-b text-left min-w-full ">
-                    <Link className="hover:text-blue-500" href="/about">
+                    <Link className="hover:text-blue-500" href="/feedback">
+                      FeedBack
+                    </Link>
+                  </li>
+                  <li className="cursor-pointer p-3 border-b text-left min-w-full ">
+                    <Link className="hover:text-blue-500" href="/contact">
                       Contact
                     </Link>
                   </li>
                   <li className="cursor-pointer p-3 border-b text-left min-w-full ">
-                    <Link className="hover:text-blue-500" href="/about">
-                      Top-Employees
+                    <Link className="hover:text-blue-500" href="/tranding">
+                      Trending
                     </Link>
                   </li>
                   <li className="cursor-pointer p-3 border-b text-left min-w-full ">
-                    <Link className="hover:text-blue-500" href="/about">
-                      FeedBack
+                    <Link className="hover:text-blue-500" href="/top-employees">
+                      Top-Employees
                     </Link>
                   </li>
                 </ul>
@@ -190,13 +203,26 @@ function Navbar() {
                     </Link>
                   </li>
                   <li className="cursor-pointer p-3 border-b text-left min-w-full ">
+                    <Link className="hover:text-blue-500" href="/guideBot">
+                      S-Bot
+                    </Link>
+                  </li>
+                  <li className="cursor-pointer p-3 border-b text-left min-w-full ">
+                    <Link
+                      className="hover:text-blue-500"
+                      href="/job-recommender"
+                    >
+                      Job-Recommender
+                    </Link>
+                  </li>
+                  <li className="cursor-pointer p-3 border-b text-left min-w-full ">
                     <Link className="hover:text-blue-500" href="/about">
                       About
                     </Link>
                   </li>
                   <li className="cursor-pointer p-3 border-b text-left min-w-full ">
                     <Link className="hover:text-blue-500" href="/about">
-                      Trending
+                      FeedBack
                     </Link>
                   </li>
                   <li className="cursor-pointer p-3 border-b text-left min-w-full ">
@@ -206,12 +232,12 @@ function Navbar() {
                   </li>
                   <li className="cursor-pointer p-3 border-b text-left min-w-full ">
                     <Link className="hover:text-blue-500" href="/about">
-                      Top-Employees
+                      Trending
                     </Link>
                   </li>
                   <li className="cursor-pointer p-3 border-b text-left min-w-full ">
                     <Link className="hover:text-blue-500" href="/about">
-                      FeedBack
+                      Top-Employees
                     </Link>
                   </li>
                 </ul>

@@ -56,7 +56,7 @@ export default function AddRoadmapBlock(props: {
                   Number(e.target.value)
                 )
               }
-              value={props.data?.aproxDays || 0}
+              value={props.data?.aproxDays || undefined}
             />
           </div>
           <div className="border rounded-md">
