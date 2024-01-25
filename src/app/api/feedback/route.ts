@@ -10,13 +10,16 @@ export async function POST(req: Request) {
     return NextResponse.json({ success: false, data: null });
   }
 }
-export async function GET(req: Response) {
+export async function GET(req: Request) {
   try {
     const feedbackData = await db.feedBack.findMany({
       where: { rating: { gt: 2 } },
     });
     return NextResponse.json({ success: true, data: feedbackData });
   } catch (error) {
-    return NextResponse.json({ success: false, data: null }, { status: 400 });
+    return NextResponse.json(
+      { success: false, data: null },
+      { status: 400 }
+    ) as any;
   }
 }
