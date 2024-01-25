@@ -40,7 +40,7 @@ const Analysis = () => {
       <h2 className="mb-10 text-2xl text-center">Analysis</h2>
       <div className="grid grid-cols-2 gap-4">
         <div className="border grid gap-2  rounded-md p-10 text-center">
-          <h3 className=" text-4xl">{analysis.userCount}</h3>
+          <h3 className=" text-4xl">{analysis?.userCount}</h3>
           <h2 className=" ">Total Register</h2>
         </div>
         <div className="border grid gap-2  rounded-md p-10 text-center">

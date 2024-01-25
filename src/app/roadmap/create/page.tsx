@@ -3,7 +3,7 @@
 import { Input } from "@/components/shadcn/input";
 import React, { useState } from "react";
 import { Button } from "@/components/shadcn/button";
-import { PlusCircle } from "lucide-react";
+import { Blocks, PlusCircle } from "lucide-react";
 import axios from "axios";
 import { useAuth, useUser } from "@clerk/nextjs";
 import { useToast } from "@/components/shadcn/use-toast";
@@ -94,49 +94,49 @@ export default function Page() {
     setForm((prev) => ({ ...prev, blocks }));
   };
 
-  console.log(form);
-
   return (
-    <section className="p-4 max-w-[1000px] mx-auto">
-      <div className="p-3 mb-5">
-        <Input
-          placeholder="Enter roadmap name here"
-          className="mb-6 h-12 "
-          onChange={(e) => {
-            setForm((prev) => ({ ...prev, name: e.target.value }));
-          }}
-        />
-      </div>
-      {form.blocks.map((_data, i) => (
-        <AddRoadmapBlock
-          key={i}
-          index={i}
-          data={_data}
-          handleValueChange={handleContentChange}
-          handleAssignmentChange={handleAssignmentChange}
-        />
-      ))}
+    <div className="min-h-[90vh] w-full">
+      <section className="p-4 max-w-[1000px] mx-auto">
+        <div className="p-3 mb-5">
+          <Input
+            placeholder="Enter roadmap name here"
+            className="mb-6 h-12 "
+            onChange={(e) => {
+              setForm((prev) => ({ ...prev, name: e.target.value }));
+            }}
+          />
+        </div>
+        {form.blocks.map((_data, i) => (
+          <AddRoadmapBlock
+            key={i}
+            index={i}
+            data={_data}
+            handleValueChange={handleContentChange}
+            handleAssignmentChange={handleAssignmentChange}
+          />
+        ))}
 
-      <Button
-        variant={"outline"}
-        className="mt-4"
-        onClick={() =>
-          setForm((prev) => ({
-            ...prev,
-            blocks: [
-              ...prev.blocks,
-              { name: "", content: "", assignment: "", aproxDays: 0 },
-            ],
-          }))
-        }
-      >
-        <PlusCircle size={20} className="mr-2" />
-        Add
-      </Button>
+        <Button
+          variant={"outline"}
+          className="mt-4"
+          onClick={() =>
+            setForm((prev) => ({
+              ...prev,
+              blocks: [
+                ...prev.blocks,
+                { name: "", content: "", assignment: "", aproxDays: 0 },
+              ],
+            }))
+          }
+        >
+          <PlusCircle size={20} className="mr-2" />
+          Add
+        </Button>
 
-      <Button onClick={handleSave} className="block mt-10 mx-auto">
-        Create Roadmap
-      </Button>
-    </section>
+        <Button onClick={handleSave} className="block mt-10 mx-auto">
+          Create Roadmap
+        </Button>
+      </section>
+    </div>
   );
 }
