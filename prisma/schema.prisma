@@ -64,3 +64,10 @@ model Contact {
   userName  String
   createdAt DateTime @default(now())
 }
+
+model ForumSubject {
+  id        String   @id @default(auto()) @map("_id") @db.ObjectId
+  title     String
+  describe  String
+  createdAt DateTime @default(now())
+}

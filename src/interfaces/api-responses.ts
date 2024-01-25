@@ -83,3 +83,9 @@ export interface Contact {
   userName: string;
   createdAt: string;
 }
+export interface Forum {
+  id: string;
+  title: string;
+  describe: string;
+  createdAt: string;
+}
