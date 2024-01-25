@@ -10,7 +10,7 @@ export default function AlertDialogDemo() {
       <div className="imgs relative w-[90%] flex justify-center md:w-[45%]">
         <img
           src="/collaborate.svg"
-          className="select-none pointer-events-none w-full"
+          className="select-none moveUpDown pointer-events-none w-full"
           alt="illustration"
         />
         <img

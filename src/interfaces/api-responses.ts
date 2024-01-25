@@ -21,6 +21,8 @@ export interface RoadmapBlock {
   roadmapId: string;
   createdAt: string;
   updatedAt: string;
+  assignment: string;
+  aproxDays: number;
 }
 
 export interface MyRoadmaps {
@@ -59,4 +61,25 @@ export interface Data {
   totalRejectedRoadmaps: number;
   totalPendingRoadmaps: number;
   totalRoadmapBlocks: number;
+}
+
+export interface FeedBack {
+  id: String;
+  name: String;
+  email: String;
+  rating: string;
+  review: string;
+  content: String;
+  userId: String;
+  userName: String;
+  createdAt: String;
+}
+export interface Contact {
+  id: string;
+  name: string;
+  email: string;
+  content: string;
+  userId: string;
+  userName: string;
+  createdAt: string;
 }

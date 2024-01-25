@@ -40,49 +40,93 @@ function MyRoadmap() {
 
   useEffect(fetchRoadmaps, []);
 
-  if (loading)
-    return (
-      <div className="flex justify-center items-center h-[650px] w-full">
-        <Loader />
-      </div>
-    );
+  // if (loading)
+  //   return (
+  //     <div className="flex justify-center items-center h-[650px] w-full">
+  //       <Loader />
+  //     </div>
+  //   );
 
-  if (!roadmap) return null;
+  // if (!roadmap) return null;
 
   return (
-    <div className="px-5 py-5">
-      <h1 className="text-2xl">My Roadmaps</h1>
-      <Table className=" my-4">
-        {/* <TableCaption className="py-5 px-5">A list of your recent invoices.</TableCaption> */}
-        <TableHeader className="from-neutral-700 ">
-          <TableRow>
-            <TableHead>Career </TableHead>
-            <TableHead>Start</TableHead>
-            <TableHead>Time Taken⌛</TableHead>
-            <TableHead className="text-right">Stars⭐</TableHead>
-            <TableHead className="text-right ">Name🧑‍💻</TableHead>
-          </TableRow>
-        </TableHeader>
-        <TableBody>
-          {roadmap.map((e) => {
-            // let start = e.blocks[0].name
-            return (
-              <TableRow
-                key={e.id}
-                onClick={() => router.push(`/my-roadmap/${e.slug}`)}
-                className="cursor-pointer "
-              >
-                <TableCell className="font-medium">{e.name}</TableCell>
-                <TableCell>{"start"}</TableCell>
-                <TableCell>243 Day</TableCell>
-                <TableCell className="text-right">3</TableCell>
-                <TableCell className="text-right">{e.userName}</TableCell>
-                <TableCell className="text-right">Remove</TableCell>
-              </TableRow>
-            );
-          })}
-        </TableBody>
-      </Table>
+    <div className="min-h-[90vh] flex">
+      {loading ? (
+        <div className="flex justify-center items-center h-[650px] w-full">
+          <Loader />
+        </div>
+      ) : (
+        <div className="w-full h-full">
+          <div className="px-5 md:px-10 lg:px-40 py-5">
+            <h1 className="text-xl">My-Roadmaps</h1>
+            <div className="hidden md:block">
+              <Table className="  py-5 mt-6 border rounded-md p-4">
+                {/* <TableCaption className="py-5 px-5">
+                A list of all the roadmaps in the {qs?.category} category
+              </TableCaption> */}
+                <TableHeader className="from-neutral-700 hover:bg-none">
+                  <TableRow className="">
+                    <TableHead>Career </TableHead>
+                    <TableHead>Start</TableHead>
+                    <TableHead>Time Taken⌛</TableHead>
+                    <TableHead className="text-right">Stars⭐</TableHead>
+                    <TableHead className="text-right ">Name🧑‍💻</TableHead>
+                  </TableRow>
+                </TableHeader>
+                <TableBody className="py-10">
+                  {roadmap?.map((roadmap) => (
+                    <TableRow
+                      key={roadmap?.id}
+                      className="cursor-pointer py-10 "
+                      onClick={() => router.push(`/my-roadmap/${roadmap.slug}`)}
+                    >
+                      <TableCell key={roadmap.id} className="font-medium">
+                        {roadmap.name}
+                      </TableCell>
+                      <TableCell>{roadmap.category}</TableCell>
+                      <TableCell>243 Day</TableCell>
+                      <TableCell className="text-right">3</TableCell>
+                      <TableCell className="text-right">
+                        {roadmap.userName}
+                      </TableCell>
+                    </TableRow>
+                  ))}
+                </TableBody>
+              </Table>
+            </div>
+            <div className=" flex flex-col gap-2 w-full mt-5 rounded-md md:hidden">
+              {roadmap?.map((roadmap) => (
+                <div
+                  key={roadmap.id}
+                  onClick={() => router.push(`/my-roadmap/${roadmap.slug}`)}
+                  className="border cursor-pointer rounded-md p-2 justify-between flex flex-wrap gap-1 "
+                >
+                  <span className="min-w-[40%] ">
+                    <b>Career :</b>
+                    <i>{roadmap.name}</i>
+                  </span>
+                  <span className="min-w-[40%] ">
+                    <b>Start :</b>
+                    <i>{roadmap.category}</i>
+                  </span>
+                  <span className="min-w-[40%] ">
+                    <b>Time Taken⌛ :</b>
+                    <i>324</i>
+                  </span>
+                  <span className="min-w-[40%] ">
+                    <b>Stars⭐ :</b>
+                    <i>3</i>
+                  </span>
+                  <span className="min-w-[40%] ">
+                    <b>Name🧑‍💻 :</b>
+                    <i>{roadmap.userName}</i>
+                  </span>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

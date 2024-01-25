@@ -43,3 +43,24 @@ enum Status {
   APPROVED
   REJECTED
 }
+
+model FeedBack {
+  id        String   @id @default(auto()) @map("_id") @db.ObjectId
+  rating    Int
+  review    String
+  userId    String?
+  userName  String?
+  UserImage String?
+  name      String?
+  createdAt DateTime @default(now())
+}
+
+model Contact {
+  id        String   @id @default(auto()) @map("_id") @db.ObjectId
+  name      String
+  email     String?
+  content   String?
+  userId    String
+  userName  String
+  createdAt DateTime @default(now())
+}

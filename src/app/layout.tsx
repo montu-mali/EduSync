@@ -5,6 +5,7 @@ import "./globals.css";
 import Navbar from "@/components/custom/navbar";
 import { ClerkProvider } from "@clerk/nextjs";
 import { Toaster } from "@/components/shadcn/toaster";
+import Footer from "@/components/custom/Footer";
 
 const inter = Inter({ subsets: ["latin"] });
 
@@ -25,6 +26,7 @@ export default function RootLayout({
           <Navbar />
           <Toaster />
           {children}
+          <Footer />
         </body>
       </html>
     </ClerkProvider>
