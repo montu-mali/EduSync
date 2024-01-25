@@ -44,6 +44,7 @@ export default function Page() {
           variant: "default",
         });
         router.refresh();
+        window.location.reload();
       })
       .catch((err) => {
         toast({ title: "Something went wrong!", variant: "destructive" });
