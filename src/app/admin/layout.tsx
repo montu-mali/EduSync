@@ -15,11 +15,11 @@ export default function RootLayout({
 
   const { userId } = useAuth();
 
-  useEffect(() => {
-    if (!userId || (adminIds && !adminIds.includes(userId))) {
-      push("/");
-    }
-  }, []);
+  // useEffect(() => {
+  //   if (!userId || (adminIds && !adminIds.includes(userId))) {
+  //     push("/");
+  //   }
+  // }, []);
 
   return <>{children}</>;
 }

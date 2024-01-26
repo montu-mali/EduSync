@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { db } from "../../../../db/connect";
+import { error } from "console";
 
 export async function POST(req: Request) {
   try {
@@ -16,6 +17,6 @@ export async function GET(req: Request) {
     const Data = await db.forumSubject.findMany({});
     return NextResponse.json({ success: true, data: Data });
   } catch (err) {
-    return NextResponse.json({ success: false, data: null });
+    return NextResponse.json({ success: false, data: null, err });
   }
 }

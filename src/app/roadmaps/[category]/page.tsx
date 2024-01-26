@@ -16,6 +16,7 @@ import { useToast } from "@/components/shadcn/use-toast";
 import { RoadmapData } from "@/interfaces/api-responses";
 import axios from "axios";
 import Loader from "@/components/custom/loader";
+import { formatDistanceToNow } from "date-fns";
 
 function CategoryPage() {
   const qs = useParams();
@@ -44,13 +45,6 @@ function CategoryPage() {
 
   useEffect(fetchRoadmaps, [qs?.category]);
 
-  // if (loading)
-  //   return (
-  //     <div className="flex justify-center items-center h-[650px] w-full">
-  //       <Loader />
-  //     </div>
-  //   );
-
   return (
     <div className="min-h-[90vh] flex">
       {loading ? (
@@ -75,7 +69,7 @@ function CategoryPage() {
                   <TableRow className="">
                     <TableHead>Career </TableHead>
                     <TableHead>Start</TableHead>
-                    <TableHead>Time Taken⌛</TableHead>
+                    <TableHead>Submit🕰️</TableHead>
                     {/* <TableHead className="text-right">Stars⭐</TableHead> */}
                     <TableHead className="text-right ">Name🧑‍💻</TableHead>
                   </TableRow>
@@ -93,7 +87,12 @@ function CategoryPage() {
                         {roadmap.name}
                       </TableCell>
                       <TableCell>{roadmap.category}</TableCell>
-                      <TableCell>243 Day</TableCell>
+                      <TableCell>
+                        {" "}
+                        {formatDistanceToNow(roadmap.createdAt, {
+                          addSuffix: true,
+                        })}
+                      </TableCell>
                       {/* <TableCell className="text-right">3</TableCell> */}
                       <TableCell className="text-right">
                         {roadmap.userName === "montu-mali"
@@ -123,8 +122,13 @@ function CategoryPage() {
                     <i>{roadmap.category}</i>
                   </span>
                   <span className="min-w-[40%] ">
-                    <b>Time Taken⌛ :</b>
-                    <i>324</i>
+                    <b>Submit🕰️:</b>
+                    <i>
+                      {" "}
+                      {formatDistanceToNow(roadmap.createdAt, {
+                        addSuffix: true,
+                      })}
+                    </i>
                   </span>
                   <span className="min-w-[40%] ">
                     <b>Stars⭐ :</b>

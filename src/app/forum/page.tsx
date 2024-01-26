@@ -1,4 +1,5 @@
 "use client";
+import Loader from "@/components/custom/loader";
 import { Button } from "@/components/shadcn/button";
 import { toast } from "@/components/shadcn/use-toast";
 import { Forum } from "@/interfaces/api-responses";
@@ -45,20 +46,23 @@ const Forum = () => {
         </div>
         <div className="border-t py-10">
           <h1 className="text-3xl font-bold text-center">Lets Discuss </h1>
-          <div className="grid grid-cols-3 gap-4 mt-10">
-            {forum?.map((e) => (
-              <div
-                key={e.id}
-                className="flex flex-col gap-4 border p-4 rounded-[6px]"
-              >
-                <h1 className="text-2xl ">{e.title}</h1>
-                <p>{e.describe}</p>
-                <Button size={"sm"} className="rounded-md w-fit">
-                  Ask Questions
-                </Button>
-              </div>
-            ))}
-          </div>
+          {loading ? (
+            <div className="flex justify-center items-center h-[500px] w-full">
+              <Loader />
+            </div>
+          ) : (
+            <div className="grid grid-cols-3 gap-4 mt-10">
+              {forum?.map((e) => (
+                <div key={e.id} className="grid gap-4 border p-4 rounded-[6px]">
+                  <h1 className="text-2xl ">{e.title}</h1>
+                  <p>{e.describe}</p>
+                  <Button size={"sm"} className="rounded-md w-fit">
+                    Ask Questions
+                  </Button>
+                </div>
+              ))}
+            </div>
+          )}
         </div>
       </div>
     </div>

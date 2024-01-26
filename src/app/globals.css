@@ -79,7 +79,7 @@
   }
 }
 
-.dark .home-pattern {
+:root .home-pattern {
   filter: invert(1);
 }
 
