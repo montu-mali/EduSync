@@ -41,7 +41,6 @@ const OneMap = () => {
       });
   };
   useEffect(fetchRoadmaps, []);
-  console.log(roadmap);
 
   return (
     <div className="min-h-[90vh] flex">
