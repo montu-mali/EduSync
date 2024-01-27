@@ -1,5 +1,4 @@
 import React, { useState } from "react";
-
 import {
   Dialog,
   DialogContent,
@@ -28,7 +27,7 @@ const AddForumData = () => {
       toast({ title: "Please fill all Field!", variant: "destructive" });
     } else {
       axios
-        .post("api/forum", {
+        .post("/api/forum/subject", {
           title: title,
           describe: describe,
         })
@@ -44,8 +43,6 @@ const AddForumData = () => {
           toast({ title: "Something went wrong!", variant: "destructive" });
           console.log(err);
         });
-
-      window.location.reload();
     }
   };
   return (

@@ -4,11 +4,14 @@ import { Button } from "@/components/shadcn/button";
 import { toast } from "@/components/shadcn/use-toast";
 import { Forum } from "@/interfaces/api-responses";
 import axios from "axios";
+import { Link } from "lucide-react";
+import { useRouter } from "next/navigation";
 import React, { useEffect, useState } from "react";
 
 const Forum = () => {
   const [forum, setForum] = useState<Forum[]>();
   const [loading, setLoading] = useState(true);
+  const router = useRouter();
 
   const forumData = () => {
     setLoading(true);
@@ -51,14 +54,22 @@ const Forum = () => {
               <Loader />
             </div>
           ) : (
-            <div className="grid grid-cols-3 gap-4 mt-10">
+            <div className="grid  grid-cols-3 gap-4 mt-10">
               {forum?.map((e) => (
-                <div key={e.id} className="grid gap-4 border p-4 rounded-[6px]">
+                <div
+                  key={e.id}
+                  className="flex flex-col justify-between gap-4 border p-4 rounded-[6px]"
+                >
                   <h1 className="text-2xl ">{e.title}</h1>
-                  <p>{e.describe}</p>
-                  <Button size={"sm"} className="rounded-md w-fit">
-                    Ask Questions
-                  </Button>
+                  <p className="">{e.describe}</p>
+                  <div
+                    onClick={() => router.push(`/forum/${e.id}}`)}
+                    className="grid just items-end"
+                  >
+                    <Button size={"sm"} className="rounded-md w-fit mb-10">
+                      Ask Questions
+                    </Button>
+                  </div>
                 </div>
               ))}
             </div>

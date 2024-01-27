@@ -90,11 +90,8 @@ function Navbar() {
                     </Link>
                   </li>
                   <li className="cursor-pointer p-3 border-b text-left min-w-full ">
-                    <Link
-                      className="hover:text-blue-500"
-                      href="/job-recommender"
-                    >
-                      Job-Recommender
+                    <Link className="hover:text-blue-500" href="/forum">
+                      Forum
                     </Link>
                   </li>
                   <li className="cursor-pointer p-3 border-b text-left min-w-full ">
@@ -108,13 +105,13 @@ function Navbar() {
                     </Link>
                   </li>
                   <li className="cursor-pointer p-3 border-b text-left min-w-full ">
-                    <Link className="hover:text-blue-500" href="/tranding">
-                      Trending
+                    <Link className="hover:text-blue-500" href="/courses">
+                      Top Courses
                     </Link>
                   </li>
                   <li className="cursor-pointer p-3 border-b text-left min-w-full ">
-                    <Link className="hover:text-blue-500" href="/top-employees">
-                      Top-Employees
+                    <Link className="hover:text-blue-500" href="/topJobs">
+                      Top-Jobs
                     </Link>
                   </li>
                 </ul>
@@ -231,13 +228,13 @@ function Navbar() {
                     </Link>
                   </li>
                   <li className="cursor-pointer p-3 border-b text-left min-w-full ">
-                    <Link className="hover:text-blue-500" href="/about">
-                      Trending
+                    <Link className="hover:text-blue-500" href="/courses">
+                      Top Courses
                     </Link>
                   </li>
                   <li className="cursor-pointer p-3 border-b text-left min-w-full ">
-                    <Link className="hover:text-blue-500" href="/about">
-                      Top-Employees
+                    <Link className="hover:text-blue-500" href="/topJobs">
+                      Top-Jobs
                     </Link>
                   </li>
                 </ul>

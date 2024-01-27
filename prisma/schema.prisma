@@ -70,4 +70,29 @@ model ForumSubject {
   title     String
   describe  String
   createdAt DateTime @default(now())
+
+  // @@unique([slug])
+}
+
+model ForumQuetions {
+  id        String   @id @default(auto()) @map("_id") @db.ObjectId
+  quetion   String
+  concern   String
+  subjectId String?
+  // userId    String?
+  // userName  String?
+  // userImage String?
+  // name      String?
+  createdAt DateTime @default(now())
+}
+
+model AnswerData {
+  id         String   @id @default(auto()) @map("_id") @db.ObjectId
+  answer     String
+  questionId String
+  // userId     String?
+  // userName   String?
+  // userImage  String?
+  // name       String?
+  createdAt  DateTime @default(now())
 }
