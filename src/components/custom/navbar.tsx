@@ -85,18 +85,26 @@ function Navbar() {
                     </Link>
                   </li>
                   <li className="cursor-pointer p-3 border-b text-left min-w-full ">
-                    <Link className="hover:text-blue-500" href="/about">
-                      About
-                    </Link>
-                  </li>
-                  <li className="cursor-pointer p-3 border-b text-left min-w-full ">
                     <Link className="hover:text-blue-500" href="/forum">
                       Forum
                     </Link>
                   </li>
                   <li className="cursor-pointer p-3 border-b text-left min-w-full ">
+                    <Link
+                      className="hover:text-blue-500"
+                      href="/job-recommender"
+                    >
+                      Job-Recommender
+                    </Link>
+                  </li>
+                  <li className="cursor-pointer p-3 border-b text-left min-w-full ">
                     <Link className="hover:text-blue-500" href="/feedback">
                       FeedBack
+                    </Link>
+                  </li>
+                  <li className="cursor-pointer p-3 border-b text-left min-w-full ">
+                    <Link className="hover:text-blue-500" href="/about">
+                      About
                     </Link>
                   </li>
                   <li className="cursor-pointer p-3 border-b text-left min-w-full ">

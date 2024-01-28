@@ -4,7 +4,6 @@ import { db } from "../../../../../db/connect";
 export async function POST(req: Request) {
   try {
     const data = await req.json();
-    yarn;
     const quetionData = await db.forumSubject.create({ data });
     return NextResponse.json({ success: true, data: quetionData });
   } catch (err) {

@@ -16,7 +16,7 @@ const Thread = () => {
   const [question, setQuestion] = useState("");
   const [concern, setConcern] = useState("");
   const { user } = useUser();
-  const [subjectData, setSubjectData] = useState({});
+  const [subjectData, setSubjectData] = useState<any>();
   const [quetionData, setQuetionData] = useState([]);
   const [loading, setLoading] = useState(true);
   const qs = useParams();
@@ -94,7 +94,7 @@ const Thread = () => {
         <div className="flex flex-col border-b pb-5">
           <h1 className="text-3xl text-center py-7 font-bold">Welcome</h1>
           <div className="border rounded-md p-3 py-4 flex flex-col gap-4 ">
-            <h1 className="text-3xl font-bold">{subjectData.title}</h1>
+            <h1 className="text-3xl font-bold">{subjectData?.title}</h1>
             <p className="text-lg">{subjectData?.describe}</p>
           </div>
         </div>
@@ -131,7 +131,7 @@ const Thread = () => {
           </h1>
           <div className="grid gap-3">
             {quetionData?.map((e: any) => (
-              <div className="border p-3 rounded-[8px] ">
+              <div key={e.id} className="border p-3 rounded-[8px] ">
                 <Link
                   href={`/forum/${subjectId}/${e.id}`}
                   className="text-2xl "
