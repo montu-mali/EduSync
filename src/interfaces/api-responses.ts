@@ -7,6 +7,7 @@ export interface RoadmapData {
   slug: string;
   userName: string;
   category?: string;
+  status: string;
   isApproved: boolean;
   createdAt: string;
   updatedAt: string;

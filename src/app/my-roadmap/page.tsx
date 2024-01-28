@@ -61,6 +61,7 @@ function MyRoadmap() {
                     <TableHead>Career </TableHead>
                     <TableHead>Start</TableHead>
                     <TableHead>Submit🕰️</TableHead>
+                    <TableHead>Status</TableHead>
                     <TableHead className="text-right ">Name🧑‍💻</TableHead>
                   </TableRow>
                 </TableHeader>
@@ -81,6 +82,7 @@ function MyRoadmap() {
                           addSuffix: true,
                         })}
                       </TableCell>
+                      <TableCell>{roadmap.status}</TableCell>
                       <TableCell className="text-right">
                         {roadmap.userName}
                       </TableCell>
@@ -114,8 +116,8 @@ function MyRoadmap() {
                     </i>
                   </span>
                   <span className="min-w-[40%] ">
-                    <b>Stars⭐ :</b>
-                    <i>3</i>
+                    <b>Status :</b>
+                    {roadmap.status}
                   </span>
                   <span className="min-w-[40%] ">
                     <b>Name🧑‍💻 :</b>
