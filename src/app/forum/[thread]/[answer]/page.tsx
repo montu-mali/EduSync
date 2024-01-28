@@ -105,7 +105,7 @@ const Answer = () => {
           </h1>
           <div className="grid gap-3">
             {answerData?.map((e: any) => (
-              <div className="border p-3 rounded-[8px] ">
+              <div key={e.id} className="border p-3 rounded-[8px] ">
                 <p>{e.answer}</p>
               </div>
             ))}

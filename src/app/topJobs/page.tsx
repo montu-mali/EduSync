@@ -13,7 +13,10 @@ const Courses = () => {
         </div>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
           {Data.map((e) => (
-            <div className="border  rounded-[5px] flex flex-col gap-2 justify-between p-4">
+            <div
+              key={e.title}
+              className="border  rounded-[5px] flex flex-col gap-2 justify-between p-4"
+            >
               <h1 className="text-xl font-bold">{e.title}</h1>
               <span className="">
                 Company: <i>{e.companyName}</i>
