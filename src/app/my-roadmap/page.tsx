@@ -3,6 +3,7 @@ import React, { useEffect, useState } from "react";
 import {
   Table,
   TableBody,
+  TableCaption,
   TableCell,
   TableHead,
   TableHeader,
@@ -53,9 +54,11 @@ function MyRoadmap() {
             <h1 className="text-xl">My-Roadmaps</h1>
             <div className="hidden md:block">
               <Table className="  py-5 mt-6 border rounded-md p-4">
-                {/* <TableCaption className="py-5 px-5">
-                A list of all the roadmaps in the {qs?.category} category
-              </TableCaption> */}
+                {roadmap?.length === 0 && (
+                  <TableCaption className="p-6">
+                    Not any Pendding Roadmap.
+                  </TableCaption>
+                )}
                 <TableHeader className="from-neutral-700 hover:bg-none">
                   <TableRow className="">
                     <TableHead>Career </TableHead>
