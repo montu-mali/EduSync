@@ -11,6 +11,10 @@ export default authMiddleware({
     "/api/roadmap/categories",
     "/roadmaps(.*)",
     "/feedback",
+    "/forum",
+    "/about",
+    "/topjobs",
+    "/courses",
   ],
 });
 
