@@ -56,7 +56,7 @@ function MyRoadmap() {
               <Table className="  py-5 mt-6 border rounded-md p-4">
                 {roadmap?.length === 0 && (
                   <TableCaption className="p-6">
-                    Not any Pendding Roadmap.
+                    You Have No Any Roadmap.
                   </TableCaption>
                 )}
                 <TableHeader className="from-neutral-700 hover:bg-none">
@@ -95,6 +95,11 @@ function MyRoadmap() {
               </Table>
             </div>
             <div className=" flex flex-col gap-2 w-full mt-5 rounded-md md:hidden">
+              {roadmap?.length === 0 && (
+                <div className="border cursor-pointer rounded-md p-2 justify-between flex flex-wrap gap-1 ">
+                  You Have No Any Roadmap.
+                </div>
+              )}
               {roadmap?.map((roadmap) => (
                 <div
                   key={roadmap.id}
