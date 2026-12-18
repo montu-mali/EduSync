@@ -7,7 +7,7 @@ const About = () => {
       <div className="px-5 md:px-[5%] lg:px-[15%] flex flex-col gap-20 my-5">
         <div className="flex flex-col gap-3 ">
           <h1 className="text-3xl text-center  bold mb-10 text-pink-900 font-bold">
-            Welcome to EduSync
+            Welcome to EduSync.
           </h1>
           <h3 className="text-3xl ">Your Career Journey Starts Here!</h3>
           <p className="italic text-justify">
